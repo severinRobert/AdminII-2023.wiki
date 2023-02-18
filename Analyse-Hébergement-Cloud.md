@@ -39,13 +39,3 @@ A compléter
 
 # Intégration du service
 A compléter
-# Sources
-* https://fr.wikipedia.org/wiki/Postfix [1]
-* https://doc.ubuntu-fr.org/postfix [2]
-* https://fr.wikipedia.org/wiki/Sendmail [3]
-* https://www.proofpoint.com/fr/products/email-protection/open-source-email-solution [4]
-* https://www.exim.org/ [5]
-* https://fr.wikipedia.org/wiki/Exim [6]
-* https://www.dovecot.org/ [7]
-* https://fr.wikipedia.org/wiki/Dovecot [8]
-* https://techno.firenode.net/article.sh?id=d20190323192829416 [9]
