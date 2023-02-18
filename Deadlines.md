@@ -5,5 +5,5 @@
 **S4/S5** : Analyse et Schémas du projet   
 **S5/S6** : Démo Intranet Cloud   
 **S9/S10** : Démo Web & Mail   
-**S11/12** : Analyse et Démode sécurité  
+**S11/S12** : Analyse et Démode sécurité  
 
