@@ -1,4 +1,4 @@
-# Aganda 
+# Agenda 
 📍 Samedi 18 février (14:00)
 
 _Prévu_ : 
@@ -13,7 +13,7 @@ _Prévu_ :
   
 _A faire_ : 
   * [ ] Terminer les analyses   
-  * [ ] Refaire les schémas au propre  
+  * [ ] Refaire les schémas au propre _(Cécile)_  
 
 _Prévu_ : 
   * [ ] Faire la légende des schémas 
