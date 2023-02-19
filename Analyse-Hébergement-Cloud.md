@@ -23,7 +23,7 @@ Tels que AWS Fargate ou Azure Container Instances sont utilisés pour héberger 
 Ils sont évolutifs en fonction des besoins, le coût également, la maintenance est confiée au fournisseur du service et rapide à mettre en place.<br>
 ## Comparatif
 
-| Solution| Protocole | Avantages | inconvénient | 
+| Solution| Protocole | Avantages | Inconvénient | 
 |---|---|---|---|
 | Conteneurs gérés| TCP, UDP et HTTP/HTTPS|Gestion contrôlée/Portable/Léger/Rapide|Service Cloud imposé|
 | Service de VM | TCP, UDP et HTTP/HTTPS|Flexibilité/Compatibilité/Personnalisable/Sécurité renforcée(Isolation)|Lourd et coûteux/Mise à l'échelle difficile|
