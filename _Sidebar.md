@@ -8,3 +8,4 @@
 
 # **Organisation** <br>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Deadlines"> Deadlines <a>
+* <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Réunions-de-groupe"> Agenda <a>
