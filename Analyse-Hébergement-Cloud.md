@@ -1,3 +1,4 @@
+🖋 _**Réalisé par : Gaëtan Crabeels**_
 # Besoins Techniques
 Le projet nécessite un service d'hébergement sur le Cloud.<br>
 Ce service proposera donc un accès, grâce au protocole HTTPS, aux différentes fonctionnalités logées dans les containers Docker.<br>
