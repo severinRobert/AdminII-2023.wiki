@@ -1,5 +1,4 @@
-![Capture d’écran 2023-02-25 à 11 55 32](https://user-images.githubusercontent.com/63249471/221353120-710787b3-aff0-4339-8143-6ccfe2d0dadd.png)
-
+![Capture d’écran 2023-02-25 à 12 01 07](https://user-images.githubusercontent.com/63249471/221353305-28d86887-c6ad-49ab-b4c0-86c64f875239.png)
 
 ### Adressage IP du Schéma 
 * Réseau Interne 172.16.0.0/24 <br>
@@ -24,4 +23,4 @@ Le schéma est définie en 3 zones principales
 2) **Secured Zone** : La zone de sécurité est une zone réservé aux utilisateurs du réseau interne. On y retrouve les serveurs qui ne sont accessible iniquement dans le réseau interne. <br>
 Dans notre sous-réseau on y retrouve : <br>
 >* **Le SOA interne** :Il va permettre de joindre des services propre au réseau interne. 
->* **La base de donnée qui contient l'ensemble des data nécessaire au bon fonctionnement de l'entreprise.
+>* **La base de donnée ** : Elle contient l'ensemble des data nécessaire au bon fonctionnement de l'entreprise.
