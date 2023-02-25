@@ -1,5 +1,5 @@
 # **Schéma Réseau de l'entreprise** <br>
-* <a href ="">Schéma et Explication <a><br>
+* <a href ="https://github.com/severinRobert/AdminII-2023/wiki/Schéma-d'entreprise">Schéma et Explication <a><br>
 
 # **Analyses** <br>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Analyse-Hébergement-Cloud">Cloud<a>
