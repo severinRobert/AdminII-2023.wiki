@@ -1,3 +1,4 @@
+🖋 _**Réalisé par : Séverin Robert**_
 # Besoins Techniques
 Il est nécessaire de prévoir un serveur mail.<br>
 Ce serveur mail devra être capable de gérer les échanges de mails avec les 3 protocoles suivants: SMTP, POP3, IMAP.<br>
