@@ -9,7 +9,7 @@ _Prévu_ :
 _Prévu_ : 
   * [x] Faire le service Web
    
-📍 Samedi 25 février (14:00)
+📍 Samedi 25 février (14:00) -> Reporté au Dimanche 26 février (20:00)
   
 _A faire_ : 
   * [ ] Terminer les analyses   
