@@ -32,8 +32,11 @@ Lighttpd Web Server est gratuit et opensource qui est spécifiquement utile pour
 C'est un serveur très économique en ressources. Utilisé nativement sous Linux/Unix mais peut aussi être installé sous Windows.
 
 ## Comparatif
-| Solution | Gratuit | OS | Protocole | Avantages | inconvénient | 
-|---|---|---|---|---|---|
+| Solution| OS | Avantages | inconvénient | 
+|---|---|---|---|
+|APACHE Web Server|Tourne sur presque tous les OS|Stable<br>  Fiable<br>  Déploie régulièrement des MAJ<br> Large communauté et donc large documentation| Problème lors d'un trafic trop élevé <br> La sur-configuration peut mener à des failles de sécurités|
+|Lighttpd Web Server||Faible consommation de la RAM donc plus efficace<br> Possède de nombreuses fonctionnalitées| Faible communauté et donc faible documentation<br> Manque de modules personnalisables et de fonctionnalités avancés <br> Faible performances pour des sites à plus large trafic|
+|NGINX|Presque tous les OS mais l'installation sur Windows peut entrainer des limitations|Le plus fiable en therme d'évolutivité et de vitesse <br> Traite de nombreuses requêtes simultanément(architecture asynchrone et événementielle)<br> Bonne gestion de l'évolution du trafic<br> |Peu d’hébergeurs offrent la prise en charge de Nginx<br>Communauté moins développée et donc faible documentation<br>Une moins bonne option pour servir du contenu dynamique|
 ## Choix de la technologies
 ### Pourquoi Apache Web Server ?
 
@@ -55,4 +58,9 @@ _https://www.webdevelopersnotes.com/web-servers-list_
 
 _https://www.hostinger.fr/tutoriels/quest-ce-quapache-serveur-web-apache/#Les-avantages-et-inconvenients-dApache_
 
-_https://www.tecmint.com/best-open-source-web-servers/_
+_https://www.tecmint.com/best-open-source-web-servers/_  
+
+_https://www.elegantthemes.com/blog/wordpress/lighttpd-web-server_  
+
+_https://www.opportunites-digitales.com/guide-complet-du-serveur-nginx/_
+
