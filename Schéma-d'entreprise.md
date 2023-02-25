@@ -23,4 +23,4 @@ Le schéma est définie en 3 zones principales
 2) **Secured Zone** : La zone de sécurité est une zone réservé aux utilisateurs du réseau interne. On y retrouve les serveurs qui ne sont accessible iniquement dans le réseau interne. <br>
 Dans notre sous-réseau on y retrouve : <br>
 >* **Le SOA interne** :Il va permettre de joindre des services propre au réseau interne. 
->* **La base de donnée ** : Elle contient l'ensemble des data nécessaire au bon fonctionnement de l'entreprise.
+>* **La base de donnée** : Elle contient l'ensemble des data nécessaire au bon fonctionnement de l'entreprise.
