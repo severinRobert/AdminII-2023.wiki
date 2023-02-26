@@ -36,9 +36,9 @@ Ce choix est justifié par sa rapidité, facilité d'utilisisation et sa compati
 De plus pour l'aspect durable, les services serverless permettent un coût adapté à la consommation, utile pour le côté durable et financier, mais également une évolutivité en fonction de la croissance de l'entreprise.
 
 # Eléments concernant la sécurité 
--Utilisation nécessaire d'un VPN pour avoir une connexion sécurisé
--Mise en place d'une authentification forte pour chaque utilisateur en veillant à restreindre les droits au maximum
--Maintenance des logiciels de sécurité (Fire-wall, anti-malware etc..)
+-Utilisation nécessaire d'un VPN pour avoir une connexion sécurisé<br>
+-Mise en place d'une authentification forte pour chaque utilisateur en veillant à restreindre les droits au maximum<br>
+-Maintenance des logiciels de sécurité (Fire-wall, anti-malware etc..)<br>
 # Intégration du service
 Mise en place du service d'hébergement Cloud via un service de type serverless: Azure Container Instances
 
