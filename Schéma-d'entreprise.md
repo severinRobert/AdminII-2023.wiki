@@ -1,4 +1,6 @@
-![Capture d’écran 2023-02-25 à 12 01 07](https://user-images.githubusercontent.com/63249471/221353305-28d86887-c6ad-49ab-b4c0-86c64f875239.png)
+
+![Capture d’écran 2023-02-26 à 20 18 53](https://user-images.githubusercontent.com/63249471/221432031-0b495d7a-dd0e-4c8c-a5ea-417112255c08.png)
+
 
 ### Adressage IP du Schéma 
 * Réseau Interne 172.16.0.0/24 <br>
