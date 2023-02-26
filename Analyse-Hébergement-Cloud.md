@@ -40,3 +40,10 @@ A compléter
 
 # Intégration du service
 A compléter
+
+# Sources
+
+* https://aws.amazon.com/fr/blogs/compute/building-serverless-multi-region-websocket-apis/
+* https://www.ovhcloud.com/fr/vps/vps-dedicated-server/
+* https://blog.acolad.com/fr/quatre-raisons-de-choisir-les-services-dhébergement-gérés
+* https://www.hpe.com/be/fr/what-is/containers.html
