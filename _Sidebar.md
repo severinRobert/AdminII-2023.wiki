@@ -6,7 +6,7 @@
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Analyse-Hébergement-Cloud">Cloud<a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Analyse-Mail"> Mail <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Web"> Web <a>
-
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/DNS"> DNS <a>  
 # **Organisation** <br>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Deadlines"> Deadlines <a>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Réunions-de-groupe"> Agenda <a>
