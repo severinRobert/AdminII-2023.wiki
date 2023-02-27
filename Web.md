@@ -47,6 +47,7 @@ Enfin, Apache Web Server dispose d'une configuration pour gérer un serveur reve
  
 # Eléments de configuration 
 # Intégration du service 
+Les deux sites doivent se trouver dans la DMZ pour pouvoir être accessible depuis l'extérieur afin d'être consulté par des clients, et le site ERP doit être placé à l'intérieur de Secured Zone pour qu'elle ne soit accessible que depuis l'intranet. 
 # Sources
 
 _https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html_
