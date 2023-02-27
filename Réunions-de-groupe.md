@@ -12,10 +12,10 @@ _Prévu_ :
 📍 Samedi 25 février (14:00) -> Reporté au Dimanche 26 février (20:00)
   
 _A faire_ : 
-  * [ ] Terminer les analyses   
-  * [ ] Refaire les schémas au propre _(Cécile)_  
+  * [x] Terminer les analyses   
+  * [x] Refaire les schémas au propre _(Cécile)_  
 
 _Prévu_ : 
-  * [ ] Faire la légende des schémas 
+  * [x] Faire la légende des schémas 
 
  
