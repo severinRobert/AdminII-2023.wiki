@@ -18,4 +18,7 @@ _A faire_ :
 _Prévu_ : 
   * [x] Faire la légende des schémas 
 
- 
+📍 Mardi 1 mars (14:00)    
+
+_Prévu_ : 
+  * [x] Regarder tuto
