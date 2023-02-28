@@ -7,10 +7,10 @@ Utilisable via Azure CLI.
 # Solutions d'hébergement possibles
 
 ## Conteneurs gérés
-Différents services cloud tels que Amazon Elastic Container Service (ECS), Google Kubernetes Engine (GKE), Microsoft Azure Kubernetes Service (AKS) et DigitalOcean Kubernetes offrent des plateformes de conteneurs gérées, qui prennent en charge Docker.<br>
+Tout d'abord, parlons des différents services cloud tels que Amazon Elastic Container Service (ECS), Google Kubernetes Engine (GKE), Microsoft Azure Kubernetes Service (AKS) et DigitalOcean Kubernetes qui offrent des plateformes de conteneurs gérées et prennent en charge Docker.<br>
 
-Ils permettent la gestion de l'infrastructure (Sécurité, échelle, disponibilité)<br>
-Ils sont légers, portables, rapides à mettre en place et faciles à prendre en main
+Ils permettent la gestion de l'infrastructure (sécurité, échelle, disponibilité)<br>
+Ils sont légers, portables, rapides à mettre en place et faciles d'utilisation.
 
 
 ## Service de machine virtuelle
@@ -21,7 +21,7 @@ Ils sont flexibles et compatibles, personnalisables et très sécurisés dû à 
 ## Service de conteneurs serverless
 Tels que AWS Fargate ou Azure Container Instances sont utilisés pour héberger des conteneurs Docker sans avoir à gérer une infrastructure sous-jacente. Ces services permettent de déployer rapidement des conteneurs individuels et sont très élastiques.<br>
 
-Ils sont évolutifs en fonction des besoins, le coût également, la maintenance est confiée au fournisseur du service et rapide à mettre en place.<br>
+Ils s'adaptent en fonction de nos besoins, réduisant ainsi les ressources allouées et de ce fait le coût engendré, la maintenance est confiée au fournisseur du service et est rapide à mettre en place.<br>
 ## Comparatif
 
 | Solution| Protocole | Avantages | Inconvénient | 
@@ -32,7 +32,7 @@ Ils sont évolutifs en fonction des besoins, le coût également, la maintenance
 
 ## Choix technologique
 Nous avons choisi d'utiliser un service serverless, Azure Container Instances.<br>
-Ce choix est justifié par sa rapidité, facilité d'utilisisation et sa compatibilité avec de nombreuses applications et frameworks.
+Ce choix est justifié par sa rapidité, facilité d'utilisisation et sa compatibilité avec de nombreuses applications et frameworks(Docker, Kubernetes)
 De plus pour l'aspect durable, les services serverless permettent un coût adapté à la consommation, utile pour le côté durable et financier, mais également une évolutivité en fonction de la croissance de l'entreprise.
 
 # Eléments concernant la sécurité 
