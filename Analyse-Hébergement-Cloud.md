@@ -32,7 +32,7 @@ Ils s'adaptent en fonction de nos besoins, réduisant ainsi les ressources allou
 
 ## Choix technologique
 Nous avons choisi d'utiliser un service serverless, Azure Container Instances.<br>
-Ce choix est justifié par sa rapidité, facilité d'utilisisation et sa compatibilité avec de nombreuses applications et frameworks(Docker, Kubernetes)
+Ce choix est justifié par sa rapidité, facilité d'utilisisation et sa compatibilité avec de nombreuses applications et frameworks(Docker, Kubernetes)<br>
 De plus pour l'aspect durable, les services serverless permettent un coût adapté à la consommation, utile pour le côté durable et financier, mais également une évolutivité en fonction de la croissance de l'entreprise.
 
 # Eléments concernant la sécurité 
