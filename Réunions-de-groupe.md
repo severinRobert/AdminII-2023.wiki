@@ -23,7 +23,8 @@ _Prévu_ :
 _Prévu_ : 
   * [x] Regarder tuto  
 
-📍 Samedi 4 mars (14:00)  
+📍 Samedi 4 mars (09:00)  
+
 
 _A faire_ : 
   * [ ] Revoir Analyse 
