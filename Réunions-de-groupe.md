@@ -21,4 +21,9 @@ _Prévu_ :
 📍 Mardi 1 mars (14:00)    
 
 _Prévu_ : 
-  * [x] Regarder tuto
+  * [x] Regarder tuto  
+
+📍 Samedi 4 mars (14:00)  
+
+_A faire_ : 
+  * [ ] Revoir Analyse 
