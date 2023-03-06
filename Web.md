@@ -1,4 +1,7 @@
 🖋 _**Réalisé par : Cécile Bonnet**_
+
+***
+
 # Besoins Techniques 
 Le client souhaite 3 sites web différents :   
 _(Pour chacun, un code source a déjà été écrit)_  
@@ -15,6 +18,43 @@ Site web qui servira pour toutes les personnes qui tentent d'accéder au site de
 
 Site de vente en ligne qui doit être uniquement accessible aux revendeurs potentiels. Ce site est dynamique et possède également un code préexistant en PHP/MySQL
 
+***
+
+## Qu'est ce que le **Green Web Hosting** ? [(11)](https://www.doteasy.com/web-hosting-articles/what-is-green-web-hosting.cfm)
+
+L'hébergement web est très énergievore, entre l'hébergement en lui même, le système de refroidissement, les sécurités 24/7... et tout cela à un impact négatif sur l'environnement. Le **Green Web Hosting** à pour but de trouver des sources d'énergies renouvelable pour alimenter les data center. 
+
+### Quels sont les meilleurs hébergeurs verts en 2023 ? 
+
+ ####   **PlanetHoster** [(13)](https://www.leptidigital.fr/hebergement-web/alternative-planethoster-29355/)
+
+Actuellement le meilleur sur le marché français en therme de performance et de et d'écologie. 
+ 
+<u>Comment ?</u>
+  * Le DataCenter Canadien et le système de refroidissement est alimenté à 100% grâce à un barrage hydraulique  et le DataCenter Français ne tourne qu'avec des énergie renouvelables. 
+  * Dans les bureaux, l'entreprise tente également de réduire son impact environnemental.   
+
+<u>Inconvénients</u>
+  * Ne répond pas à tous les besoins car ne propose que deux variétés d'offres  
+  * N'a pas un prix d'entrée aussi attractif que ses concurrents.  
+
+ #### **Infomaniak** [(13)](https://lesmakers.fr/infomaniak/)
+
+C'est l'un des meilleurs hébergements web suisse qui prend énormément d'engagement vert. 
+
+<u>Comment ?</u>
+   * Ils utilisent 100% d'énergies renouvelables ( 40% d'énergie verte et 60% d'énergie hydraulique)
+   * Les dataCenter utilisent l'air extérieur pour le refroidissement 
+   * Compensation à 200% des émissions de CO2
+   * Certification ISO 50001  sur le Management de l’énergie
+
+<u>Inconvénients</u>
+   * Optimisé World Press et Thème Word Press offert (Ce n'est pas le cas de notre client qui va payer pour des fonctionnalités qu'il n'utilisera pas. 
+   * Nombre de visiteur mensuels limité 
+
+Les solutions proposées sont payantes et peuvent présenter des inconvénients qui ne sont pas rencontrés par les solutions classiques. 
+
+***
 
 # Solutions Possibles [(2)](https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html) [(6)](https://www.webdevelopersnotes.com/web-servers-list)
 
