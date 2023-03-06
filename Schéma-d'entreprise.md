@@ -1,5 +1,7 @@
 
-![Capture d’écran 2023-02-26 à 20 18 53](https://user-images.githubusercontent.com/63249471/221432031-0b495d7a-dd0e-4c8c-a5ea-417112255c08.png)
+![Capture d’écran 2023-03-06 à 14 00 48](https://user-images.githubusercontent.com/63249471/223117596-a462b8ef-c7ab-4a15-a86c-cf24d6866525.png)
+
+
 
 
 ### Adressage IP du Schéma 
@@ -15,7 +17,7 @@
     * Comptabilité 10.1.5.0/24 <br>
 ## Explication du schéma réseau
 
-Le schéma est définie en 3 zones principales 
+Le schéma est définie en 4 zones principales 
 
 1. **DMZ (Demilitarized zone)** : C’est un sous réseau du réseau interne isolé par un firewall qui reprend les serveurs accessibles par internet et qui n’ont pas besoin d’accéder au réseau LAN directement. Par défaut, tout le flux provenant d’internet est redirigé par le serveur proxy (Il sert d’intermédiaire avec internet et permet de faciliter et de surveiller les échanges) dans la DMZ.<br> Dans le cas de notre sous réseau on y retrouve : <br>
 >* **Le serveur Web** : Il stocke les fichiers qui composent un site web ainsi qu’un serveur http capable de comprendre les URL et le protocole http. (www.woodytoys.be & B2B.woodytoys.be). Il doit pouvoir être joint depuis internet. 
@@ -25,4 +27,8 @@ Le schéma est définie en 3 zones principales
 2) **Secured Zone** : La zone de sécurité est une zone réservé aux utilisateurs du réseau interne. On y retrouve les serveurs qui ne sont accessible iniquement dans le réseau interne. <br>
 Dans notre sous-réseau on y retrouve : <br>
 >* **Le SOA interne** :Il va permettre de joindre des services propre au réseau interne. 
->* **La base de donnée** : Elle contient l'ensemble des data nécessaire au bon fonctionnement de l'entreprise.
+>* **Le Serveur ERP** : Il  ne va être accessible qu'au sein du réseau interne et ne doit pas être accessible depuis internet. 
+
+3) **LAN Zone** : La zone LAN ou la zone utilisateur va reprendre tous les sous-réseaux des différents utilisateurs du réseau interne (Direction, Secrétaria, Commercial, Atelier, Hangar, Compatibilité) 
+
+4) **Zone Base de Donnée** : C'est la zone dans laquelle va se trouver la base de donnée reprennent toutes les informations relatives aux sites et aux clients. Elle doit être accessible depuis l'extérieur afin que le site ai accès aux données mais ne peut pas être placer dans la DMZ car cela représente une trop grosse faille de sécurité. On va donc la mettre dans une zone à part afin qu'elle soit plus sécurisé. 
