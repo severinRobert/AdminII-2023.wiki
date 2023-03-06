@@ -10,7 +10,7 @@ Utilisable via Azure CLI.
 Tout d'abord, parlons des différents services cloud tels que Amazon Elastic Container Service (ECS), Google Kubernetes Engine (GKE), Microsoft Azure Kubernetes Service (AKS) et DigitalOcean Kubernetes qui offrent des plateformes de conteneurs gérées et prennent en charge Docker.<br>
 
 Ils permettent la gestion de l'infrastructure (sécurité, échelle, disponibilité)<br>
-Ils sont légers, portables, rapides à mettre en place et faciles d'utilisation.
+Ils sont légers, portables, rapides à mettre en place et faciles d'utilisation.<br>
 [1]
 
 
