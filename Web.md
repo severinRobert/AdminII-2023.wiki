@@ -50,7 +50,7 @@ Enfin, Apache Web Server dispose d'une configuration pour gérer un serveur reve
 ## Site Statique 
 
 * [ ] Télécharger Docker     
-* [ ] Créer une image Apache dans docker  
+* [ ] Créer une image Apache dans docker avec ses fichiers de configuration    
 * [ ] Lui donner un script HTML à lancer  
 * [ ] Se rendre sur l'URL du site   
 * [ ] Le site vitrine apparait   
@@ -58,11 +58,11 @@ Enfin, Apache Web Server dispose d'une configuration pour gérer un serveur reve
 ## Site Dynamique  
 
 * [ ] Télécharger Docker     
-* [ ] Créer une image Apache dans docker  
+* [ ] Créer une image Apache dans docker avec ses fichiers de configuration    
 * [ ] Le lier à une base de donner   
 * [ ] Lui donner un script PHP à lancer et des requête à la base de donnée  
-* [ ] Se rendre sur l'URL du site   
-* [ ] Le site apparait et interagit entre la base de donnée et l'utilisateur   
+* [ ] Se rendre sur l'URL du site       
+* [ ] Le site apparait et interagit entre la base de donnée et l'utilisateur     
 
 # Intégration du service 
 Les deux sites doivent se trouver dans la DMZ pour pouvoir être accessible depuis l'extérieur afin d'être consulté par des clients, et le site ERP doit être placé à l'intérieur de Secured Zone pour qu'elle ne soit accessible que depuis l'intranet. 
