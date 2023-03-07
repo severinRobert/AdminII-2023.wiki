@@ -1,7 +1,5 @@
 
-![Capture d’écran 2023-03-06 à 14 00 48](https://user-images.githubusercontent.com/63249471/223117596-a462b8ef-c7ab-4a15-a86c-cf24d6866525.png)
-
-
+![Capture d’écran 2023-03-07 à 16 20 09](https://user-images.githubusercontent.com/63249471/223466097-87371b07-12bf-4140-9347-4d8a179784f9.png)
 
 
 ### Adressage IP du Schéma 
