@@ -2,8 +2,9 @@
 
 
 ### Adressage IP du Schéma 
-* Réseau Interne 172.16.0.0/24 <br>
-* Réseau Externe 10.0.0.0/16 :<br>
+* Réseau Externe 172.16.0.0/24 <br>
+* Réseau Interne 10.0.0.0/16 :<br>
+  * Zone DB 10.2.0.0/24
   * Trusted Zone 10.0.0.0/24 <br>
   * LAN 10.1.0.0/16 : <br> 
     * Direction 10.1.0.0/24 <br>
