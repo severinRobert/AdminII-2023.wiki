@@ -2,9 +2,9 @@
 
 ## Schéma d'entreprise 
 
-* [ ] Mettre un switch L3 pour la Zone Utilisateur   
+* [x] Mettre un switch L3 pour la Zone Utilisateur   
 * [x] Mettre un firewall avant la zone db et y relier la secured Zone qu'elle n'ai aucun accès à internet 
-* [ ] Mettre TCP/UDP partout sur le schéma 
+* [x] Mettre TCP/UDP partout sur le schéma et les protocoles associés 
 * [x] Changer le texte de la Db   
 * [x] Enlever le proxy de la doc
 * [x] Pas de fils qui s'arrêtent dans le vide      
