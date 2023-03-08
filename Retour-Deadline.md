@@ -17,6 +17,9 @@
 * [ ] Ajouter adresses Ip, Ports, Container, Réseaux 
 <br>  
 
+
+***
+
 🔍 Comment va-t-on ajouter un firewall avec azure ?   
 🔍 Qu'elles sécurités propose déjà Azure ? Est-ce suffisant ?   
 🔍 Va-t-on devoir ajouter un container Firewall dans un premier temps ?   
