@@ -1,6 +1,8 @@
 🖋 _**Réalisé par : Gaëtan Crabeels**_
 # Besoins Techniques
-Le projet nécessite un service d'hébergement sur le Cloud.<br>
+Le projet nécessite un hébergement cloud afin de pouvoir proposer ses différents services à distance.
+De plus, cet hébergement cloud devra être flexible afin de migrer facilement en cas de changement de fournisseur.
+
 Ce service proposera donc un accès, grâce au protocole HTTPS, aux différentes fonctionnalités logées dans les containers Docker.<br>
 Utilisable via Azure CLI.
 
