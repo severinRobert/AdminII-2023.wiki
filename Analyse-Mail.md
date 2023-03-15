@@ -11,30 +11,34 @@ La société Woodytoys possède deux adresses mail de références.
 
 En plus de ces deux adresses mail, chaque employé se voit attribuer une adresse mail professionnelle: nom.prenom@woodytoys.be
 
+Une documentation complète est préférable pour éviter à l'entreprise une surcharge de coût lié à la complexité de la solution trouvée. Une bonne documentation permettra aussi d'éviter des erreurs de configurations et donc des failles de sécurité.
+
+Woodytoys a besoin d'un serveur mail classique, donc solution personnalisable n'est pas requise. Les fonctionnalités requises sont  un MTA (Mail Transport Agent) et MDA (Mail Delivery Agent) qui comprennent la gestion d'utilisateurs et le stockage des mails.
+
 # Solutions possibles
 ## SMTP
- * **Postfix :** Il se charge de la livraison de courriers électroniques et a été conçu comme une alternative plus rapide, plus facile à administrer et plus sécurisée que l'historique Sendmail. Il est le serveur de courriel par défaut dans plusieurs systèmes de type UNIX, comme Mac OS X, NetBSD3, diverses distributions GNU/Linux, etc. Postfix permet de gérer presque tous les cas d'une utilisation professionnelle. [1] [2]
+ * **Postfix :** Créé par Wietse Venema comme alternative à Sendmail[1], est encore activement supporté par son créateur[2].Postfix est un serveur mail SMTP (MTA)  Postfix a une documentation détaillé avec différents exemples de configuration en fonction des besoins[3]. Postfix est reconnu pour sa bonne sécurité étant donné son créateur et mainteneur[4].
 
-* **Sendmail :** Sendmail est un serveur de messagerie électronique dont le code source est ouvert. Il se charge de la livraison et de l'envoi de courriers électroniques. Sendmail est très critiqué pour sa lenteur, sa complexité et sa maintenance difficile en comparaison d'autres Mail Transfer Agents (MTA) tels que Postfix. Toutefois, il est longtemps resté le MTA le plus populaire sur Internet. [3]
+* **Sendmail :** Créé par Eric Allman, c'est le successeur de delivermail. Aucune documentation officielle n'a pu être trouvée. [5] [6]
 
-* **Exim :** Exim, suit le modèle selon lequel a été conçu Sendmail, où un programme unique contrôle toutes les fonctionnalités du MTA. Exim est hautement configurable : il possède des fonctionnalités manquantes dans les autres serveurs de courriel. Il a toujours eu des fonctions substantielles de gestion de la politique de flux des courriers, permettant à l'administrateur de décider qui envoie ou fait passer du courriel à travers le système. Dans la version 4.x, ceci est devenu plus mature avec un système basé sur des ACL qui autorise un contrôle très pointu et flexible. L'intégration d'un cadre pour le filtrage du contenu, apparu dans les versions 4.x, autorise l'intégration plus facile de mesures anti-spam et anti-virus, ce qui rend Exim adapté au respect de diverses politiques de messagerie électronique. [5] [6]
+* **Exim :** Créé par l'université de Cambridge, Exim est encore supporté par des mises à jour de maintenance[7]. Il a une documentation bien détaillée[8].  
 
 ## POP3 et IMAP
-* **Dovecot :** Dovecot est un serveur IMAP et POP3 pour les systèmes d'exploitation Unix et dérivés, conçu avec comme premier but la sécurité. Son service IMAP est le plus utilisé dans le monde. Il est simple d'utilisation et rapide à configurer. [7] [8]
+* **Dovecot :** Dovecot est un serveur IMAP et POP3 pour les systèmes d'exploitation Unix et dérivés, conçu avec comme premier but la sécurité. Son service IMAP est le plus utilisé dans le monde. Il est simple d'utilisation et rapide à configurer. [9] [10]
 
 ## Comparatif
 
-| Solution | Gratuit | OS | Protocole | Avantages | inconvénient | 
+| Solution | Gratuit | OS | Protocole | Avantages | inconvénients | 
 |---|---|---|---|---|---|
-| Postfix| Oui | Linux <br> MacOS | SMTP |  serveur de messagerie orienté sécurité <br> Bonne documentation <br> configuration simple | Personnalisation difficile |
-| Sendmail | Oui | Linux | SMTP | Configuration simple <br> flexible | Faiblement sécurisé |
-| Exim | Oui | Linux <br> MacOS <br> Windows | SMTP <br> | hautement configurable <br> Performant| Faible documentation <br> Plus difficile à mettre en place |
+| Postfix| Oui | Linux <br> MacOS | SMTP |  Serveur de messagerie orienté sécurité <br> Bonne documentation <br> Configuration simple | Personnalisation difficile |
+| Sendmail | Oui | Linux | SMTP | Configuration simple <br> Flexible | Faiblement sécurisé |
+| Exim | Oui | Linux <br> MacOS <br> Windows | SMTP <br> | Hautement configurable <br> Performant| Plus difficile à mettre en place |
 | Dovecot| Oui | Linux <br> MacOS | IMAP <br> POP3| Utilisé en complément de Postfix <br> Axé sur la sécurité| Ne supporte pas le SMTP |
 
 ## Choix technologique
-Nous avons choisit d'utiliser Postfix car il permet une forte sécurisation. Grâce à la grande communauté présente et active sur internet, Postix offre une large documentation, ce qui nous aidera lors de l'implémentation.<br>
+Nous avons choisit d'utiliser Postfix car il permet une forte sécurisation. Grâce à la grande communauté présente et active sur internet, Postfix offre une large documentation, ce qui nous aidera lors de l'implémentation et permet une maintenabilité de la configuration plus facile et donc un moindre coup pour woodytoys.<br>
 Postfix ne s'occupant que du protocole SMTP, il nous faut également un service pour s'occuper des protocoles IMAP et POP.<br>
-Pour ceux-ci nous avons choisit de travailler avec Dovecot car il complète bien le service Postif. Très populaire, sa sécurité comprend plusieurs protocoles dont SSL.
+Pour ceux-ci nous avons choisit de travailler avec Dovecot car il s'implémente bien avec Postfix. Très populaire, sa sécurité comprend plusieurs protocoles dont SSL.
 
 # Eléments de configuration
 * Installation et configuration du serveur mail Postfix (SMTP) et Dovecot (POP3/IMAP)
@@ -46,16 +50,17 @@ Pour ceux-ci nous avons choisit de travailler avec Dovecot car il complète bien
 * Mettre en place un filtre anti-spam (SpamAssassin). 
 
 # Intégration du service
-Le serveur mail se trouvera dans la zone DMZ car il doit être accessible de l'extérieur.
+Le serveur mail se trouvera dans la zone DMZ car il doit être accessible de l'extérieur. Les interlocuteurs du service seront les postes utilisateurs des employés (ordinateurs de bureau, personnel et même smartphone) via un client mail. Le serveur mail aura certains droits sur la base de données pour pouvoir enregistrer les utilisateurs ce qui permettra une migration des services sans perte de données.
  
 
 # Sources
-* https://fr.wikipedia.org/wiki/Postfix [1]
-* https://doc.ubuntu-fr.org/postfix [2]
-* https://fr.wikipedia.org/wiki/Sendmail [3]
-* https://www.proofpoint.com/fr/products/email-protection/open-source-email-solution [4]
-* https://www.exim.org/ [5]
-* https://fr.wikipedia.org/wiki/Exim [6]
-* https://www.dovecot.org/ [7]
-* https://fr.wikipedia.org/wiki/Dovecot [8]
-* https://techno.firenode.net/article.sh?id=d20190323192829416 [9]
+* http://www.postfix.org/ [1]
+* http://www.postfix.org/announcements.html [2]
+* http://www.postfix.org/documentation.html [3]
+* https://en.wikipedia.org/wiki/Wietse_Venema [4]
+* https://en.wikipedia.org/wiki/Sendmail [5]
+* https://www.proofpoint.com/us/products/email-protection/open-source-email-solution [6]
+* https://www.exim.org/index.html [7]
+* https://www.exim.org/exim-html-current/doc/html/spec_html/index.html [8]
+* https://www.dovecot.org/ [9]
+* https://fr.wikipedia.org/wiki/Dovecot [10]
