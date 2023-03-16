@@ -17,22 +17,23 @@ Woodytoys a besoin d'un serveur mail classique, donc solution personnalisable n'
 
 # Solutions possibles
 ## SMTP
- * **Postfix :** Créé par Wietse Venema comme alternative à Sendmail[1], est encore activement supporté par son créateur[2].Postfix est un serveur mail SMTP (MTA)  Postfix a une documentation détaillé avec différents exemples de configuration en fonction des besoins[3]. Postfix est reconnu pour sa bonne sécurité étant donné son créateur et mainteneur[4].
+ * **Postfix :** Créé par Wietse Venema comme alternative à Sendmail[1], est encore activement supporté par son créateur[2]. Postfix est un serveur mail SMTP (MTA)  Postfix a une documentation détaillé avec différents exemples de configuration en fonction des besoins[3]. Postfix est reconnu pour sa bonne sécurité étant donné son créateur et mainteneur[4]. Postfix est largement utilisé, avec une grande communauté.[11]
 
-* **Sendmail :** Créé par Eric Allman, c'est le successeur de delivermail. Aucune documentation officielle n'a pu être trouvée. [5] [6]
+* **Sendmail :** Créé par Eric Allman, c'est le successeur de delivermail. Aucune documentation officielle n'a pu être trouvée. [5] [6] Sendmail a une grande communauté mais moins active que pour Postfix.[12]
 
-* **Exim :** Créé par l'université de Cambridge, Exim est encore supporté par des mises à jour de maintenance[7]. Il a une documentation bien détaillée[8].  
+* **Exim :** Créé par l'université de Cambridge, Exim est encore supporté par des mises à jour de maintenance[7]. Il a une documentation bien détaillée[8]. Exim a une communauté moins active que Postfix et Sendmail.[13]
 
 ## POP3 et IMAP
 * **Dovecot :** Dovecot est un serveur IMAP et POP3 pour les systèmes d'exploitation Unix et dérivés, conçu avec comme premier but la sécurité. Son service IMAP est le plus utilisé dans le monde. Il est simple d'utilisation et rapide à configurer. [9] [10]
 
 ## Comparatif
+Les avantages et inconvénients sont basés sur les descriptions des services précédentes.
 
 | Solution | Gratuit | OS | Protocole | Avantages | inconvénients | 
 |---|---|---|---|---|---|
 | Postfix| Oui | Linux <br> MacOS | SMTP |  Serveur de messagerie orienté sécurité <br> Bonne documentation <br> Configuration simple | Personnalisation difficile |
 | Sendmail | Oui | Linux | SMTP | Configuration simple <br> Flexible | Faiblement sécurisé |
-| Exim | Oui | Linux <br> MacOS <br> Windows | SMTP <br> | Hautement configurable <br> Performant| Plus difficile à mettre en place |
+| Exim | Oui | Linux <br> MacOS <br> Windows | SMTP <br> | Hautement configurable <br> Performant| Communauté plus limité |
 | Dovecot| Oui | Linux <br> MacOS | IMAP <br> POP3| Utilisé en complément de Postfix <br> Axé sur la sécurité| Ne supporte pas le SMTP |
 
 ## Choix technologique
@@ -64,3 +65,6 @@ Le serveur mail se trouvera dans la zone DMZ car il doit être accessible de l'e
 * https://www.exim.org/exim-html-current/doc/html/spec_html/index.html [8]
 * https://www.dovecot.org/ [9]
 * https://fr.wikipedia.org/wiki/Dovecot [10]
+* https://github.com/search?q=postfix&type=repositories [11]
+* https://github.com/search?q=sendmail&type=repositories [12]
+* https://github.com/search?q=exim&type=repositories [13]
