@@ -68,3 +68,4 @@ Le serveur mail se trouvera dans la zone DMZ car il doit être accessible de l'e
 * https://github.com/search?q=postfix&type=repositories [11]
 * https://github.com/search?q=sendmail&type=repositories [12]
 * https://github.com/search?q=exim&type=repositories [13]
+* https://www.usenix.org/legacy/event/usenix99/full_papers/shapiro/shapiro.pdf
