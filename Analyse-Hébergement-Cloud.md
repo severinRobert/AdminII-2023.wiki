@@ -6,7 +6,7 @@ De plus, cet hébergement cloud devra être flexible afin de migrer facilement e
 Ce service proposera donc un accès sécurisé, grâce au protocole HTTPS, aux différentes fonctionnalités logées dans les containers Docker, utilisable via Azure CLI.
 # Besoins fonctionnelles
 1. Migration des différents containers Docker en l'équivalent Cloud
-2.Sécurisation de la connexion via un VPS ou grâce aux fonctionnalités proposées par le service d'hébergement
+2. Sécurisation de la connexion via un VPS ou grâce aux fonctionnalités proposées par le service d'hébergement
 3. Disponibilité du service Cloud
 4. Flexibilité adaptée aux besoins de l'entreprise
 5. Performance des services de l'entreprise
