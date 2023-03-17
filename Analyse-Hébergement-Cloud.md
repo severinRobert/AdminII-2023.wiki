@@ -3,35 +3,49 @@
 Le projet nécessite un hébergement cloud afin de pouvoir proposer ses différents services à distance.
 De plus, cet hébergement cloud devra être flexible afin de migrer facilement en cas de changement de fournisseur.
 
-Ce service proposera donc un accès, grâce au protocole HTTPS, aux différentes fonctionnalités logées dans les containers Docker.<br>
-Utilisable via Azure CLI.
+Ce service proposera donc un accès sécurisé, grâce au protocole HTTPS, aux différentes fonctionnalités logées dans les containers Docker, utilisable via Azure CLI.
 
 # Solutions d'hébergement possibles
 
 ## Conteneurs gérés
 Tout d'abord, parlons des différents services cloud tels que Amazon Elastic Container Service (ECS), Google Kubernetes Engine (GKE), Microsoft Azure Kubernetes Service (AKS) et DigitalOcean Kubernetes qui offrent des plateformes de conteneurs gérées et prennent en charge Docker.<br>
 
-Ils permettent la gestion de l'infrastructure (sécurité, échelle, disponibilité)<br>
-Ils sont légers, portables, rapides à mettre en place et faciles d'utilisation.<br>
+Les différents services permettent un déploiement sur les différents OS connus (Linux, Windows, etc.)<br>
+Ils sont évolutifs, ce qui permettra à l'entreprise une expension progressive sans engendrer de problème.<br>
+
+Ils prennent également en charge la gestion de l'infrastructure et les serveurs: Provisionnement des serveurs, Gestion des clusters et l'orchestration, etc.
+Permettant ainsi à l'utilisateur de se concentrer uniquement sur la gestion des ressources mémoires et CPU allouées à l'application.
+
+
 [1]
 
 
 ## Service de machine virtuelle
-Les services de machine virtuelle (VM) tels que Amazon Elastic Compute Cloud (EC2), Google Compute Engine (GCE), Microsoft Azure Virtual Machines, et DigitalOcean Droplets permettent également de déployer des conteneurs Docker. Cependant, il faudra gérer soi-même l'infrastructure sous-jacente.
+Les services de machine virtuelle (VM) comme Google Compute Engine (GCE), Microsoft Azure Virtual Machines, et DigitalOcean Droplets permettent également de déployer des conteneurs Docker. Cependant, il faudra gérer soi-même l'infrastructure sous-jacente.
 
-Ils sont flexibles et compatibles, personnalisables et très sécurisés dû à l'isolation<br>[2]
+Ils permettent à l'utilisateur d'avoir un temps de fonctionnement et une disponibilité frôlant la perfection (99.99% du temps), permettant ainsi un bon référencement par les moteurs de recherches et une réduction des pertes de clients.
+Ils assurent également une disponibilité du site même pendant les maintenances et mises à jour.
+
+Grâce à leur réseau étendu de manière mondiale, ils permettent un accès rapide aux utilisateurs.
+Comparé aux conteneurs gérés, l'utilisateur devra configurer son infrastructure en fonction de ses besoins, lui demandant d'investir d'avantages de temps dans la configuration de son service Cloud mais lui permettant ainsi une personnalisation plus approfondie en fonction de ses besoins.
+Il existe néanmoins des solutions "Click to Deploy" lui permettant de choisir parmi un éventail de préconfiguration d'hébergements.
+[2]
 
 ## Service serverless
-Amazon Web Services (AWS) avec AWS Lambda, Google Cloud Platform avec Cloud Functions, et Microsoft Azure avec Azure Functions.<br>
+Tels que Amazon Web Services (AWS) avec AWS Lambda, Google Cloud Run et Microsoft Azure avec Azure Functions.<br>
 
-Ils s'adaptent en fonction de nos besoins, réduisant ainsi les ressources allouées et de ce fait le coût engendré, la maintenance est confiée au fournisseur du service et est rapide à mettre en place.<br>[3]
+Le principal avantage de ce type de service réside dans le coût adaptatif en fonction des besoins de l'utilisateur.(Avec parfois un paiement à l'inscription unique)
+De plus ils sont compatibles avec les différents langages utilisés ou environnements d'éxécution
+Ils permettent également l'utilisation d'autres applications intégrées pour la surveillance réseau, l'optimisation ou la sécurité.
+Ils prennent en chargent la gesion de l'infrastructure orientant l'attention de l'utilisateur sur la partie "coding".
+[3][4]
 ## Comparatif
 
-| Solution| Protocole | Avantages | Inconvénient | 
-|---|---|---|---|
-| Conteneurs gérés| TCP, SSH, HTTP/HTTPS|Gestion contrôlée/Portable/Léger/Rapide|Service Cloud imposé|
-| Service de VM | TCP, DNS, SSH, HTTP/HTTPS|Flexibilité/Compatibilité/Personnalisable/Sécurité renforcée(Isolation)|Lourd et coûteux/Mise à l'échelle difficile|
-| Service serverless| WebSocket, MQTT, HTTP/HTTPS|Évolutivité/Adaptation du coût/Maintenance prise en charge/Déploiement rapide|Dépendance Fournisseur/Coût Imprévus/Limitations techniques|
+| Solution|Infrastructure géré |OS|
+|---|---|---|
+| Conteneurs gérés|Oui|Windows, Linux|
+| Service de VM |Non|Windows(Post 2008), Linux|
+| Service serverless|Oui|Indépendant de l'OS, dépendant du Langage utilisé|
 
 ## Choix technologique
 Nous avons choisi d'utiliser un service serverless, Azure Container Instances.<br>
@@ -50,6 +64,8 @@ Notre service a également soutenu la cause écologique car Microsoft a annoncé
 Mise en place du service d'hébergement Cloud via un service de type serverless: Azure Container Instances
 
 # Sources
-* https://www.hpe.com/be/fr/what-is/containers.html[1]
-* https://www.group-dis.com/blog/loffre-cloud/la-vm-principes-et-avantages [2]
-* https://www.softfluent.fr/blog/serverless-cloud [3]
+* [1] AVI, https://geekflare.com/fr/docker-hosting-platforms, 15 Février 2023, consulté le 15 Mars 2023
+* [2] Matteo Duò, https://kinsta.com/fr/blog/hebergement-google-cloud/, 22 Novembre 2022, consulté le 15 Mars 2023
+* [3] Adam Bertram, https://www.techtarget.com/searchcloudcomputing/answer/Choose-the-right-Google-Cloud-serverless-service, 22 Mars 2021, consulté le 15 Mars 2023
+* [4] Ana Novokmet, https://fr.libelle.com/blog/serverless-computing-aws-lambda/, 25 Novembre 2021, consulté le 15 Mars 2023
+
