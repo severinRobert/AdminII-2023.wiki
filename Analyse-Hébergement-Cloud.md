@@ -45,11 +45,11 @@ Ils prennent en chargent la gesion de l'infrastructure orientant l'attention de 
 |---|---|---|
 | Conteneurs gérés|Oui|Windows, Linux|
 | Service de VM |Non|Windows(Post 2008), Linux|
-| Service serverless|Oui|Indépendant de l'OS, dépendant du Langage utilisé|
+| Service serverless|Oui|Indépendant de l'OS, dépendant du langage utilisé|
 
 ## Choix technologique
 Nous avons choisi d'utiliser un service serverless, Azure Container Instances.<br>
-Ce choix est justifié par sa rapidité, facilité d'utilisisation et sa compatibilité avec de nombreuses applications et frameworks(Docker, Kubernetes)<br>
+Ce choix se justifie grâce à l'isolation des containers rajoutant une couche de sécurité, sa compatibilité avec de nombreuses applications et frameworks(Docker, Kubernetes)<br>
 De plus pour l'aspect durable, les services serverless permettent un coût adapté à la consommation, utile pour le côté durable et financier, mais également une évolutivité en fonction de la croissance de l'entreprise.
 
 Notre service a également soutenu la cause écologique car Microsoft a annoncé qu'ils atteindraient un bilan carbone nul d'ici 2030 et ont lancé un programme pour aider les clients à réduire leur propre empreinte carbone. Ils ont également lancé un programme d'achat d'énergie renouvelable pour alimenter leurs centres de données.
