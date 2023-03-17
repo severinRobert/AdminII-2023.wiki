@@ -1,9 +1,16 @@
 🖋 _**Réalisé par : Gaëtan Crabeels**_
-# Besoins Techniques
+# Besoins techniques
 Le projet nécessite un hébergement cloud afin de pouvoir proposer ses différents services à distance.
 De plus, cet hébergement cloud devra être flexible afin de migrer facilement en cas de changement de fournisseur.
 
 Ce service proposera donc un accès sécurisé, grâce au protocole HTTPS, aux différentes fonctionnalités logées dans les containers Docker, utilisable via Azure CLI.
+# Besoins fonctionnelles
+### Migration des différents containers Docker en l'équivalent Cloud
+### Sécurisation de la connexion via un VPS ou grâce aux fonctionnalités proposées par le service d'hébergement
+### Disponibilité du service Cloud
+### Flexibilité adaptée aux besoins de l'entreprise
+### Performance des services de l'entreprise
+### Coût adapté à l'utilisation du service par l'entreprise
 
 # Solutions d'hébergement possibles
 
@@ -50,7 +57,8 @@ Ils prennent en chargent la gesion de l'infrastructure orientant l'attention de 
 ## Choix technologique
 Nous avons choisi d'utiliser un service serverless, Azure Container Instances.<br>
 Ce choix se justifie grâce à l'isolation des containers rajoutant une couche de sécurité, sa compatibilité avec de nombreuses applications et frameworks(Docker, Kubernetes)<br>
-De plus pour l'aspect durable, les services serverless permettent un coût adapté à la consommation, utile pour le côté durable et financier, mais également une évolutivité en fonction de la croissance de l'entreprise.
+De plus, les technologies serverless promettent une flexibilité importante de leurs services, une grande facilité de déploiement(Une seule commande suffit à déployer un container).
+Pour l'aspect durable, les services serverless permettent un coût adapté à la consommation, utile pour le côté durable et financier, mais également une évolutivité en fonction de la croissance de l'entreprise.
 
 Notre service a également soutenu la cause écologique car Microsoft a annoncé qu'ils atteindraient un bilan carbone nul d'ici 2030 et ont lancé un programme pour aider les clients à réduire leur propre empreinte carbone. Ils ont également lancé un programme d'achat d'énergie renouvelable pour alimenter leurs centres de données.
 
