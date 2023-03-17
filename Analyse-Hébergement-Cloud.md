@@ -36,6 +36,7 @@ Ils assurent également une disponibilité du site même pendant les maintenance
 Grâce à leur réseau étendu de manière mondiale, ils permettent un accès rapide aux utilisateurs.
 Comparé aux conteneurs gérés, l'utilisateur devra configurer son infrastructure en fonction de ses besoins, lui demandant d'investir d'avantages de temps dans la configuration de son service Cloud mais lui permettant ainsi une personnalisation plus approfondie en fonction de ses besoins.
 Il existe néanmoins des solutions "Click to Deploy" lui permettant de choisir parmi un éventail de préconfiguration d'hébergements.
+
 [2]
 
 ## Service serverless
@@ -45,6 +46,7 @@ Le principal avantage de ce type de service réside dans le coût adaptatif en f
 De plus ils sont compatibles avec les différents langages utilisés ou environnements d'éxécution
 Ils permettent également l'utilisation d'autres applications intégrées pour la surveillance réseau, l'optimisation ou la sécurité.
 Ils prennent en chargent la gesion de l'infrastructure orientant l'attention de l'utilisateur sur la partie "coding".
+
 [3][4]
 ## Comparatif
 
