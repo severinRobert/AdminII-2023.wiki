@@ -101,36 +101,36 @@ Les deux sites doivent se trouver dans la DMZ pour pouvoir être accessible depu
 
 # Bibliographie
 
-https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html [La rédaction de ZDNet.fr]
+https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html [La rédaction de ZDNet.fr, consulté 21.03] 
 
-https://www.webdevelopersnotes.com/web-servers-list  
+https://www.webdevelopersnotes.com/web-servers-list [consulté 21.03]  
 
 https://www.opportunites-digitales.com/guide-complet-du-serveur-nginx/ [Damien Tremblay
-, 2022] 
+, 2022, consulté 21.03] 
 
-https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/ [Jacques Tremblay, 2020]  
+https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/ [Jacques Tremblay, 2020, consulté 21.03]  
  
-https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/  
+https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/  [consulté 21.03]
 
-https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/  
+https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/  [consulté 21.03]
 
-https://w3techs.com/technologies/overview/web_server  
+https://w3techs.com/technologies/overview/web_server  [consulté 21.03]
 
-https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/  
+https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/  [consulté 21.03]
 
-https://www.hostinger.fr/tutoriels/quest-ce-quapache-serveur-web-apache/#Les-avantages-et-inconvenients-dApache  
+https://www.hostinger.fr/tutoriels/quest-ce-quapache-serveur-web-apache/#Les-avantages-et-inconvenients-dApache  [consulté 21.03]
 
-http://www.ordinateur.cc/r%C3%A9seaux/Autre-R%C3%A9seaux-informatiques/78896.html  
+http://www.ordinateur.cc/r%C3%A9seaux/Autre-R%C3%A9seaux-informatiques/78896.html  [consulté 21.03]
 
-https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/  
+https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/  [consulté 21.03]
 
-https://w3techs.com/technologies/cross/web_server/ranking  
+https://w3techs.com/technologies/cross/web_server/ranking  [consulté 21.03]
 
-https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/  
+https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/  [consulté 21.03]
 
-https://www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/  [Ismail, 2023]
+https://www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/  [Ismail, 2023,consulté 21.03]
 
-https://detechter.com/the-battle-of-the-web-servers-apache-vs-nginx-vs-lighttpd-2/  [Sagar Parajulie]
+https://detechter.com/the-battle-of-the-web-servers-apache-vs-nginx-vs-lighttpd-2/  [Sagar Parajulie, consulté 21.03]
 
 
 
