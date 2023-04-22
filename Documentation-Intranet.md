@@ -1,4 +1,3 @@
-# Documentation Intranet
 
 ## DNS
 ### Arborescence des fichiers
