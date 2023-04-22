@@ -8,10 +8,10 @@
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Web"> Web <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/DNS"> DNS <a> 
 # **Documentation** <br>
-*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-Mail"> Mail <a>
-*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-Web"> Web <a>
-*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-DNS"> DNS <a> 
-*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-Intranet"> Intranet <a>  
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Documentation-Mail"> Mail <a>
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Documentation-Web"> Web <a>
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Documentation-DNS"> DNS <a> 
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Documentation-Intranet"> Intranet <a>  
 # **Organisation** <br>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Deadlines"> Deadlines <a>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Réunions-de-groupe"> Agenda <a>
