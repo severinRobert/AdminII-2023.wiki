@@ -7,7 +7,7 @@
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Analyse-Mail"> Mail <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Web"> Web <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/DNS"> DNS <a> 
-# **Docuentation** <br>
+# **Documentation** <br>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-Mail"> Mail <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-Web"> Web <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-DNS"> DNS <a> 
