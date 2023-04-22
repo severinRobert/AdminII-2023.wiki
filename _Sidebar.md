@@ -6,7 +6,12 @@
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Analyse-Hébergement-Cloud">Cloud<a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Analyse-Mail"> Mail <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Web"> Web <a>
-*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/DNS"> DNS <a>  
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/DNS"> DNS <a> 
+# **Docuentation** <br>
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-Mail"> Mail <a>
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-Web"> Web <a>
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-DNS"> DNS <a> 
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Doc-Intranet"> Intranet <a>  
 # **Organisation** <br>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Deadlines"> Deadlines <a>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Réunions-de-groupe"> Agenda <a>
