@@ -1,6 +1,5 @@
-
-## DNS
-### Arborescence des fichiers
+# DNS
+## Arborescence des fichiers
 
 ```
 trusted-zone/
@@ -38,12 +37,12 @@ soa-interne:
         ipv4_address: 10.0.0.4
 ```
 
-### Modification du service
+## Modification du service
 **ATTENTION** après chaque modification il faut relancer le container avec la commande `docker-compose up soa-interne`.
-#### Ajouter un sous-domaine
+### Ajouter un sous-domaine
 Pour ajouter un sous-domaine à woodytoys.[be/lab] il suffit d'ajouter le Ressource Record au fichier de zone `db.woodytoys.[be/lab]`. C'est de bonne pratique de créer un record inverse dans le fichier de zone correspondant au réseaux du RR ajouter.
 
-#### Ajouter une nouvelle zone
+### Ajouter une nouvelle zone
 On peut aussi ajouter une nouvelle zone, par exemple on ajoute un site web sur l'adresse `www.woodytoys.internal`.
 * Créer un fichier de zone `db.woodytoys.internal`.
 ```dns
@@ -91,17 +90,22 @@ zone "0.0.172.in-addr.arpa." {
 	file "/etc/bind/db.172.0.0";
 };
 ```
+* Ajouter les fichiers créés au conteneur :
+```yml
+      - ./trusted-zone/DNS/db.woodytoys.intranet:/etc/bind/db.woodytoys.intranet
+      - ./trusted-zone/DNS/db.172.0.0:/etc/bind/db.172.0.0
+```
 
-#### Supprimer un sous-domaine
+### Supprimer un sous-domaine
 Supprimez simplement le Resource Record.
 
-### Mises a jour
+## Mises a jour
 Pour mettre à jour le service : `apt upgrade bind9`
 
-### Logs
+## Logs
 Pour voir les logs : `docker logs soa-interne`
 
-### Troubleshooting
+## Troubleshooting
 Voici les outils utiles pour régler les erreurs du dns :
 * `named-checkconf [nom de fichier]` : Permet de verifier la syntaxe du fichier de zone indiqué.
 * `named-checkconf -z` : Permet de verifier la syntaxe des fichiers de zone importé dans le `named.conf`.
@@ -111,8 +115,12 @@ Voici les outils utiles pour régler les erreurs du dns :
 * `docker exec -ti soa-interne ls /etc/bind` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
 
 
-## Web
-### Arborescence des fichiers
+
+
+
+# Web
+
+## Arborescence des fichiers
 
 WEB
 |-- b2b.php 
@@ -145,11 +153,13 @@ Le fichier default.conf :
 
 - Le fichier qui permet d'indiquer le site par default que l'on souhaite afficher si il ne connait pas le nom de domaine demandé (ceci est une sécurité)
 
+- Le fichier Dockerfile : lance apache (permet de consommer moins de ressource car update l'image au lieu de la reconstruire à chaque fois)
+
 // Virtual Hosting : Permet l'herbergment de plusieurs noms de domaine sur un seul serveur. 
 
-### Modification du service
+## Modification du service
 
-#### Comment ajouter un nouveau site web (ex : www.exemple.woodytoys.be) ?
+### Comment ajouter un nouveau site web (ex : www.exemple.woodytoys.be) ?
 
 1)  Créer la structure de la page dans le language désiré (ici HTML) dans un fichier exemple.html : 
 '''
@@ -201,23 +211,23 @@ Ceci permet la création du site web en HTTP ce qui représente un manque de sé
 
 3) Allez ajouter les RR dans le fichier de zone DNS ( voir documentation DNS)
 
-#### Comment supprimer un ancien site web ? 
+### Comment supprimer un ancien site web ? 
 
 1) Supprimer les fichiers relatifs au site choisi ( sa structure et son .conf) 
 2) Supprimer le ressource recorde du fichier de zone DNS ( voir documentation DNS)
 
-### Mises a jour
+## Mises a jour
 
-#### Comment mettre à jour Apache2 ? 
+### Comment mettre à jour Apache2 ? 
 
 '''
 $ sudo apt-get update && sudo apt-get upgrade
 $ sudo apt install apache2
 '''
 
-### Logs
+## Logs
 
-#### Comment accéder aux log en cas d'erreur ? 
+### Comment accéder aux log en cas d'erreur ? 
 
 Il existe dans Apache deux fichiers de log dans var/log/apache2 : 
 
@@ -225,18 +235,24 @@ Il existe dans Apache deux fichiers de log dans var/log/apache2 :
 
 - access.log : stockage des évènements sur le serveur (ex : lorsque quelqu'un viste un site ext.. )
 
-### Erreurs fréquentes
+### Commandes utiles de troubleshooting 
+
+- Docker ps : Permet de vérifier si le container web est up. 
+- Docker inspect : Permet de lister les informations liées au Docker 
+- apachectl configtest : test la validité du fichier de configuration du serveur Apache.
+
+## Erreurs fréquentes
 
 
 
-## Mail
-### Arborescence des fichiers
+# Mail
+## Arborescence des fichiers
 
-### Modification du service
+## Modification du service
 
-### Mises a jour
+## Mises a jour
 
-### Logs
+## Logs
 
-### Erreurs fréquentes
+## Erreurs fréquentes
 
