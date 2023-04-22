@@ -45,7 +45,7 @@ Pour ajouter un sous-domaine à woodytoys.[be/lab] il suffit d'ajouter le Ressou
 ### Ajouter une nouvelle zone
 On peut aussi ajouter une nouvelle zone, par exemple on ajoute un site web sur l'adresse `www.woodytoys.internal`.
 * Créer un fichier de zone `db.woodytoys.internal`.
-```dns
+```DNS Zone
 $ORIGIN woodytoys.internal.
 $TTL	3600
 @	IN	SOA	ns.woodytoys.internal.   root.woodytoys.internal. (
@@ -65,7 +65,7 @@ ns			IN	A	10.0.0.4;
 www	IN	A	172.0.0.2;
 ```
 * [Optionnel(mais fortement conseillé si ça référence un serveur mail)] Comme l'IP du serveur web est dans un autre réseau il faut créer un nouveau fichier de reverse DNS. On va le nommer `db.172.0.0`.
-```dns
+```DNS Zone
 $TTL 604800 ; 1 semaine
 $ORIGIN 0.0.172.in-addr.arpa.
 @ IN SOA ns.woodytoys.lab. root.woodytoys.lab. (
@@ -121,8 +121,8 @@ Voici les outils utiles pour régler les erreurs du dns :
 # Web
 
 ## Arborescence des fichiers
-
-WEB
+```
+WEB/
 |-- b2b.php 
 |-- b2b.woodytoys.be.conf
 |-- intranet.php
@@ -131,38 +131,39 @@ WEB
 |-- www.woodytoys.be
 |-- default.conf
 |-- Dockerfile
-
+```
 Dans le répertoire Web, se trouvent les fichiers relatifs aux différents sites web de l'entreprise à savoir : 
 
-Les fichiers relatifs au site statique "www.woodytoys.be" :
+Les fichiers relatifs au site statique `www.woodytoys.be` :
 
-- Le fichier www.html qui contient la structure HTML de la page statique. 
-- Le fichier www.woodytoys.be.conf" qui contient les configurations du virtualHosting. 
+- Le fichier `www.html` qui contient la structure HTML de la page statique. 
+- Le fichier `www.woodytoys.be.conf` qui contient les configurations du virtualHosting. 
 
-Les fichiers relatifs au site dynamique "b2b.woodytoys.be" :
+Les fichiers relatifs au site dynamique `b2b.woodytoys.be` :
 
-- Le fichier b2b.php qui contient la stucture de la page dynamique et les appels à la base de donnée (SELECT). 
-- Le fichier b2b.woodytoys.be.conf qui contient les configurations du virtualHosting.
+- Le fichier `b2b.php` qui contient la stucture de la page dynamique et les appels à la base de donnée (SELECT). 
+- Le fichier `b2b.woodytoys.be.conf` qui contient les configurations du virtualHosting.
 
-Les fichiers relatifs à l'intranet "intranet.woodytoys.lab"  : 
+Les fichiers relatifs à l'intranet `intranet.woodytoys.lab`  : 
 
-- Le fichier "intranet.php" qui contient la stucture de la page dynamique et les appels à la base de donnée (SELECT & INSERT). 
-- Le fichier "intranet.woodytoys.lab.conf" qui contient les configurations du virtualHosting.
+- Le fichier `intranet.php` qui contient la stucture de la page dynamique et les appels à la base de donnée (SELECT & INSERT). 
+- Le fichier `intranet.woodytoys.lab.conf` qui contient les configurations du virtualHosting.
 
-Le fichier default.conf :
+Le fichier `default.conf` :
 
-- Le fichier qui permet d'indiquer le site par default que l'on souhaite afficher si il ne connait pas le nom de domaine demandé (ceci est une sécurité)
+- Le fichier qui permet d'indiquer le site par default que l'on souhaite afficher si il ne connait pas le nom de domaine demandé (ceci est une sécurité
 
-- Le fichier Dockerfile : lance apache (permet de consommer moins de ressource car update l'image au lieu de la reconstruire à chaque fois)
+Le fichier `Dockerfile` : 
+- Lance apache (permet de consommer moins de ressource car update l'image au lieu de la reconstruire à chaque fois)
 
-// Virtual Hosting : Permet l'herbergment de plusieurs noms de domaine sur un seul serveur. 
+-> Virtual Hosting : Permet l'hébergement de plusieurs noms de domaine sur un seul serveur.
 
 ## Modification du service
+**ATTENTION** après chaque modification il faut relancer le container avec la commande `docker-compose up web`.
+### Comment ajouter un nouveau site web (ex : `www.exemple.woodytoys.be`) ?
 
-### Comment ajouter un nouveau site web (ex : www.exemple.woodytoys.be) ?
-
-1)  Créer la structure de la page dans le language désiré (ici HTML) dans un fichier exemple.html : 
-'''
+1)  Créer la structure de la page dans le language désiré (ici HTML) dans un fichier `exemple.html` : 
+```html
 <html>
    <head>
    </head>
@@ -170,9 +171,9 @@ Le fichier default.conf :
        <h1> Page exemple </h1>
    </body>
 </html>
-'''
-2) Créer un fichier www.exemple.woodytoys.be.conf afin de mettre en place le virtualHosting. Pour ce faire veillez à respecter la structure suivante : 
-'''
+```
+2) Créer un fichier `www.exemple.woodytoys.be.conf` afin de mettre en place le virtualHosting. Pour ce faire veillez à respecter la structure suivante : 
+```aconf
 <VirtualHost *:80>
 	ServerAdmin he201811@students.ephec.be
 	ServerName www.exemple.woodytoys.be
@@ -181,11 +182,11 @@ Le fichier default.conf :
 	ErrorLog ${APACHE_LOG_DIR}/error.log              
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
-'''
+```
 
 Ceci permet la création du site web en HTTP ce qui représente un manque de sécurité pour remédier à ça, nous allons passer en HTTPS : 
 
-'''
+```aconf
 <VirtualHost *:80>
 	ServerAdmin he201811@students.ephec.be
 	ServerName www.exemple.woodytoys.be
@@ -207,7 +208,7 @@ Ceci permet la création du site web en HTTP ce qui représente un manque de sé
 	SSLCertificateFile /etc/ssl/certs/www.crt
 	SSLCertificateKeyFile /etc/ssl/certs/www.key
 </VirtualHost>
-'''
+```
 
 3) Allez ajouter les RR dans le fichier de zone DNS ( voir documentation DNS)
 
@@ -220,28 +221,26 @@ Ceci permet la création du site web en HTTP ce qui représente un manque de sé
 
 ### Comment mettre à jour Apache2 ? 
 
-'''
+```aconf
 $ sudo apt-get update && sudo apt-get upgrade
 $ sudo apt install apache2
-'''
+```
 
 ## Logs
 
 ### Comment accéder aux log en cas d'erreur ? 
 
-Il existe dans Apache deux fichiers de log dans var/log/apache2 : 
+Il existe dans Apache deux fichiers de log dans `var/log/apache` : 
 
-- error.log : informations de diagnostiques et et erreurs rencontrées lors d'une demande. 
+- `error.log` : informations de diagnostiques et et erreurs rencontrées lors d'une demande. 
 
-- access.log : stockage des évènements sur le serveur (ex : lorsque quelqu'un viste un site ext.. )
+- `access.log` : stockage des évènements sur le serveur (ex : lorsque quelqu'un visite un site ext.. )
 
 ### Commandes utiles de troubleshooting 
 
-- Docker ps : Permet de vérifier si le container web est up. 
-- Docker inspect : Permet de lister les informations liées au Docker 
-- apachectl configtest : test la validité du fichier de configuration du serveur Apache.
-
-## Erreurs fréquentes
+- `Docker ps` : Permet de vérifier si le container web est up. 
+- `Docker inspect` : Permet de lister les informations liées au Docker 
+- `apachectl configtest` : test la validité du fichier de configuration du serveur Apache.
 
 
 
