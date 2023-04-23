@@ -40,7 +40,7 @@ Les fichiers relatifs à Dovecot (serveur IMAP qui permet de stocker les emails 
 - Le fichier `15-mailboxes.conf`qui sert à définir les boîtes aux lettres et les dossiers disponibles pour les utilisateurs du serveur.
 - Le fichier `dovecot.conf`qui est le fichier de configuration principal de Dovecot. 
 
-Les fichiers relatifs à Postfix (MTA) à savoir : 
+Les fichiers relatifs à Postfix (MTA) : 
 - Le fichier `main.cf`, qui est le fichier de configuration principal de Postfix, reprend le nom de domaine. 
 - Le fichier `master.cf` qui définit les processus de gestion des emails (réception, transmission, traitement..)
 - Le fichier `virtual` qui reprend les adresses et les mdp des utilisateurs 
