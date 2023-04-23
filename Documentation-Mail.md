@@ -78,5 +78,58 @@ Cela permet au logiciel d’avoir les dernières mises à jour, ce qui est impor
 
 
 ## Logs
+Pour voir les logs du conteneur : `docker logs mail`
+
+Pour voir les logs de postfix : `docker exec mail cat /var/log/postfix.log`
+
+Pour voir les logs de dovecot : `docker exec mail cat /var/log/dovecot.log`
 
 ## Troubleshooting
+Voici les outils utiles pour régler les erreurs du mail :
+
+**Général**
+* `telnet mail.woodytoys.be 25` : Permet l'envoi d'un mail à postfix grâce aux commandes HELO, MAIL, RCPT. Example de connection telnet :
+```
+Connected to mail.woodytoys.be
+220 mail.woodytoys.be ESMTP Postfix
+HELO woodytoys.be
+250 mail.woodytoys.be
+MAIL FROM: contact@woodytoys.be
+250 2.1.0 Ok
+RCPT TO: atelier@woodytoys.be
+250 2.1.5 Ok
+DATA
+354 End data with <CR><LF>.<CR><LF>
+Ceci est le sujet du mail      
+
+Et voici le contenu du mail
+Bien à vous,
+L'équipe l1-3
+.
+250 2.0.0 Ok: queued as EBB391B61EB
+QUIT
+221 2.0.0 Bye
+Connection closed by foreign host
+```
+* `mutt` : Permet l'envoi de mail et la consultation des mails. Il faut configurer un fichier `~/.mutt/muttrc` pour l'authentification.
+```
+set imap_user = USERNAME@woodytoys.be
+set imap_pass = PASSWORD
+
+set spoolfile = +INBOX                  # Dossier pour enregistrer les mails
+set header_cache = ~/.cache/mutt        # Configure le cache
+```
+* `dig [nome de domaine]` : Permet de vérifier si la configuration du dns fonctionne (La si la commande n'existe pas, elle peut être installer via le packet dnsutils)
+* `docker ps -a` : Permet de voir les états de tous les conteneurs avec le service en train de tourner, les ports exposés et les ports ouverts à l'extérieur. Vérifier bien que l'état du conteneur `mail` soit "UP" et que le port 25, 110 et 143 soit ouverts à l'extérieur en tcp.
+
+**Postfix**
+* `postconf` : Permet d'afficher la configuration actuelle de postfix.
+* `postfix check` : Permet de vérifier la configuration de postfix.
+* `service postfix status` : Permet de voir si le service tourne au niveau du conteneur Docker.
+* `docker exec mail ls /etc/postfix` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
+
+**Dovecot**
+* `doveconf` : Permet d'afficher la configuration actuelle de dovecot.
+* `doveconf 1>/dev/null && echo $?` : Permet de vérifier la configuration de dovecot.
+* `service dovecot status` : Permet de voir si le service tourne au niveau du conteneur Docker.
+* `docker exec mail ls /etc/dovecot` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
