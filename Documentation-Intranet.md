@@ -122,9 +122,6 @@ Voici les outils utiles pour régler les erreurs du dns :
 
 ## Arborescence des fichiers
 ```
-
-````
-
 ├── DMZ
 │   │
 │   └── Web
