@@ -2,13 +2,14 @@
 ## Arborescence des fichiers
 
 ```
-trusted-zone/
- |--DNS/
-     |--db.10.0.0
-     |--db.woodytoys.be
-     |--db.woodytoys.lab
-     |--named.conf
-docker-compose.yml
+.
+├── docker-compose.yml
+└── trusted-zone
+    └── DNS
+        ├── db.10.0.0
+        ├── db.woodytoys.be
+        ├── db.woodytoys.lab
+        └── named.conf
 ```
 Dans l'arborescence de fichier il y a les fichiers de zone:
 * db.10.0.0 : pour le reverse DNS, notamment utile pour le service mail.
@@ -112,7 +113,7 @@ Voici les outils utiles pour régler les erreurs du dns :
 * `service named status` : Permet de voir si le service tourne au niveau du conteneur Docker.
 * `dig [nome de domaine]` : Permet de vérifier si le serveur dns est accéssible et si il renvoi les bonnes adresses IP. On peut aussi utiliser `dig @[IP] [nom de domaine]` pour cibler le soa directement si le nom de domaine parent n'a pas encore été configurer. (La si la commande n'existe pas, elle peut être installer via le packet dnsutils)
 * `docker ps -a` : Permet de voir les états de tous les conteneurs avec le service en train de tourner, les ports exposés et les ports ouverts à l'extérieur. Vérifier bien que l'état du conteneur `soa-interne` soit "UP" et que le port 53 soit exposé en tcp et udp.
-* `docker exec -ti soa-interne ls /etc/bind` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
+* `docker exec soa-interne ls /etc/bind` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
 
 
 
@@ -251,16 +252,4 @@ Il existe dans Apache deux fichiers de log dans `var/log/apache` :
 - `Docker inspect` : Permet de lister les informations liées au Docker 
 - `apachectl configtest` : test la validité du fichier de configuration du serveur Apache.
 
-
-
-# Mail
-## Arborescence des fichiers
-
-## Modification du service
-
-## Mises a jour
-
-## Logs
-
-## Erreurs fréquentes
 
