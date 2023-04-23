@@ -122,15 +122,25 @@ Voici les outils utiles pour régler les erreurs du dns :
 
 ## Arborescence des fichiers
 ```
-WEB/
-|-- b2b.php 
-|-- b2b.woodytoys.be.conf
-|-- intranet.php
-|-- intranet.woodytoys.lab.conf
-|-- wwww.html
-|-- www.woodytoys.be
-|-- default.conf
-|-- Dockerfile
+
+````
+
+├── DMZ
+│   │
+│   └── Web
+│       ├── Dockerfile
+│       ├── b2b.php
+│       ├── b2b.woodytoys.be.conf
+│       ├── default
+│       │   └── index.html
+│       ├── default.conf
+│       ├── intranet.php
+│       ├── intranet.woodytoys.lab.conf
+│       ├── www.html
+│       └── www.woodytoys.be.conf
+├── database
+│   └── init.sql
+└──docker-compose.yml
 ```
 Dans le répertoire Web, se trouvent les fichiers relatifs aux différents sites web de l'entreprise à savoir : 
 
@@ -157,6 +167,8 @@ Le fichier `Dockerfile` :
 - Lance apache (permet de consommer moins de ressource car update l'image au lieu de la reconstruire à chaque fois)
 
 -> Virtual Hosting : Permet l'hébergement de plusieurs noms de domaine sur un seul serveur.
+
+Dans le fichier `Database` se trouve le script nécessaire à la création des tables et à leur remplissage 
 
 ## Modification du service
 **ATTENTION** après chaque modification il faut relancer le container avec la commande `docker-compose up web`.
