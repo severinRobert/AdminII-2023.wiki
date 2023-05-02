@@ -88,15 +88,15 @@ Pour voir les logs de dovecot : `docker exec mail cat /var/log/dovecot.log`
 Voici les outils utiles pour régler les erreurs du mail :
 
 **Général**
-* `telnet mail.woodytoys.be 25` : Permet l'envoi d'un mail à postfix grâce aux commandes HELO, MAIL, RCPT. Example de connection telnet :
+* `telnet mail.l1-3.ephec-ti.be 25` : Permet l'envoi d'un mail à postfix grâce aux commandes HELO, MAIL, RCPT. Example de connection telnet :
 ```
-Connected to mail.woodytoys.be
-220 mail.woodytoys.be ESMTP Postfix
-HELO woodytoys.be
-250 mail.woodytoys.be
-MAIL FROM: contact@woodytoys.be
+Connected to mail.l1-3.ephec-ti.be
+220 mail.l1-3.ephec-ti.be ESMTP Postfix
+HELO l1-3.ephec-ti.be
+250 mail.l1-3.ephec-ti.be
+MAIL FROM: contact@l1-3.ephec-ti.be
 250 2.1.0 Ok
-RCPT TO: atelier@woodytoys.be
+RCPT TO: atelier@l1-3.ephec-ti.be
 250 2.1.5 Ok
 DATA
 354 End data with <CR><LF>.<CR><LF>
@@ -113,7 +113,7 @@ Connection closed by foreign host
 ```
 * `mutt` : Permet l'envoi de mail et la consultation des mails. Il faut configurer un fichier `~/.mutt/muttrc` pour l'authentification.
 ```
-set imap_user = USERNAME@woodytoys.be
+set imap_user = USERNAME@l1-3.ephec-ti.be
 set imap_pass = PASSWORD
 
 set spoolfile = +INBOX                  # Dossier pour enregistrer les mails
