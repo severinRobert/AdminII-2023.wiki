@@ -128,6 +128,7 @@ restart: on-failure
 
 # Validation
 * L'utilisateur root n'est pas accéssible via ssh.
+* Seuls les administrateurs ont un accès à la plateforme via clé ssh uniquement.
 * Les services ne savent communiquer que avec les autres services avec lesquels ils ont une nécessité de communiquer. Ex: seuls le mail et le web savent communiquer avec la db sur le port 3306, les services mail, web, SOA externe et DB ne savent pas communiquer avec le SOA interne.
 
 # Surveillance et maintenance à long terme
