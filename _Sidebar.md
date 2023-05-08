@@ -14,10 +14,10 @@
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Documentation-DNS"> DNS <a> 
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Documentation-Intranet"> Intranet <a> 
 # **Sécurisation** <br>
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Sécurisation-VPS"> VPS <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Sécurisation-Mail"> Mail <a>
 *  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Sécurisation-Web"> Web <a>
-*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Sécurisation-DNS"> DNS <a> 
-*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Sécurisation-Intranet"> Intranet <a>  
+*  <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Sécurisation-DNS"> DNS <a>  
 # **Organisation** <br>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Deadlines"> Deadlines <a>
 * <a href = "https://github.com/severinRobert/AdminII-2023/wiki/Réunions-de-groupe"> Agenda <a>
