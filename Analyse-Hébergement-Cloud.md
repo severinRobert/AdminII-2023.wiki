@@ -72,6 +72,15 @@ Notre service a également soutenu la cause écologique car Microsoft a annoncé
 -Maintenance des logiciels de sécurité (Fire-wall, anti-malware etc..)<br>
 
 ## Intégration de la sécurité au projet 
+Une fois finalisé, notre projet contiendra les stocks de woodytoys, des informations confidentielles sur la clientèle ou le personnel de l'entreprise.
+
+Il faut donc que nous prenions en considération les risques de nos choix et les contre-mesures à adopter.
+
+Le risque de DNS spoofing et DNS cache-poisoning est élevé et les conséquences seraient catastrophiques pour l'entreprise.
+Nous voulons limiter un maximum les accès non-autorisés sur le réseau de l'entreprise.
+
+Et c'est pour cela que notre DNS passe les test de MXToolsbox et DNSSEC et est maintenu à jour.
+De plus nous avons mis en place un système d'authentification décrit plus bas.
 
 # Authentification
 Pour accéder à nos fichiers de projet, il faut être un utilisateur approuvé, via une authentification par clef SSH.
@@ -145,6 +154,14 @@ iptables -I FORWARD -p tcp --match multiport -s $SOA_INTERNE --sports 53 -d $USE
 iptables -I FORWARD -p udp --match multiport -s $SOA_INTERNE --sports 53 -d $USER_NET -j ACCEPT
 
 ```
+Grâce à ces réglages, l'entreprise est protégée des intrusions extérieures virtuelles, quant aux intrusions physiques, un badge d'accès permettra à l'entreprise de ne pas être sabotée.
+
+
+# Robustesse et Redondance :
+
+Pour l'instant, le projet étant séparé en différents sous-réseaux Docker, si un service est corrompu cela ne touchera pas directement les autres mais néanmoins, n'ayant pas encore de rendondance, le réseau sera impacté.
+
+
 
 
 # Sources
