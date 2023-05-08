@@ -1,5 +1,9 @@
 # Biens à protéger
-les fichiers du VPS, l'accès au VPS, les services du VPS.
+* Les fichiers du VPS.
+* L'accès au VPS.
+* Les services du VPS.
+* L'utilisateur root.
+
 # Vulnérabilités et menaces
 * Attaque par brute-force : essai de combinaison de mot en continue pour trouver le mot de passe d'accès au VPS.
 * DoS/DDoS : attaque par Deni de Service est le fait d'envoyer un grand nombre de requête à un serveur pour tenter de le mettre hors service. Cette attaque peut être dite 'ditribuée', des machines soit contrôlée par l'attaquant soit infectée envoient des requêtes à la cible en même temps.
