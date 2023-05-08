@@ -111,10 +111,12 @@ iptables -I FORWARD -p udp --match multiport -s $SOA_INTERNE --sports 53 -d $USE
 ```bash
 sudo iptables -L -n
 ```
+## Limiter les failles possibles
 * Par défaut tous les ports sont fermés donc seul les ports utilisé par les conteneurs docker sont ouverts avec celui de ssh.
 ![Screenshot from 2023-05-08 20-20-39](https://user-images.githubusercontent.com/64019051/236904350-26e0a2f8-6e90-4ca8-8ab6-3954c6f0eaa7.png)
 
 * Aucun service n'est installé directement sur le VPS, donc si un service est compromis, l'attaquant n'aura pas directement accès au système.
+## Assurer la continuité des services
 * Crash d'un service : une politique pour relancer le service est mise en place via le docker-compose.
 ```yml
 restart: on-failure
