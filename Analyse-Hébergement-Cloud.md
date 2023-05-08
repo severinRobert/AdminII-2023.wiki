@@ -70,8 +70,37 @@ Notre service a également soutenu la cause écologique car Microsoft a annoncé
 -Utilisation nécessaire d'un VPN pour avoir une connexion sécurisé<br>
 -Mise en place d'une authentification forte pour chaque utilisateur en veillant à restreindre les droits au maximum<br>
 -Maintenance des logiciels de sécurité (Fire-wall, anti-malware etc..)<br>
-# Intégration du service
-Mise en place du service d'hébergement Cloud via un service de type serverless: Azure Container Instances
+
+##Intégration de la sécurité au projet 
+
+#Authentification
+Pour accéder à nos fichiers de projet, il faut être un utilisateur approuvé, via une authentification par clef SSH.
+
+Si la vérification échoue, l'utilisateur se verra refuser la connexion.
+
+Pour ajouter un utilisateur privilégié, il faut, une fois connecté, entrer ces lignes dans l'invite de commandes.
+```# Créer l'utilisateur
+adduser $USER
+
+# Copier la config ssh dans l'utilisateur
+cp -r /root/.ssh/ /home/$USER/
+chown $USER:$USER /home/$USER/.ssh
+chown $USER:$USER /home/$USER/.ssh/authorized_keys
+
+# Mettre l'utilisateur dans le groupe sudo
+usermod -aG sudo $USER
+
+# Tester que vous ayez accès à l'utilisateur que vous venez de créer et tester que vous êtes dans le groupe sudo
+ssh $USER@$IP
+sudo ls
+
+# Supprimer vos accès à l'utilisateur root
+rm /root/.ssh/authorized_keys
+```
+
+#Routage
+
+
 
 # Sources
 * [1] AVI, https://geekflare.com/fr/docker-hosting-platforms, 15 Février 2023, consulté le 15 Mars 2023
