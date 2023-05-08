@@ -125,3 +125,12 @@ restart: on-failure
 # Risques résiduels
 * Attaque par brute-force : si l'attaquant trouve la clé ssh, il aura accès au VPS mais n'aura tout de même pas accès au commandes `sudo`.
 * DoS/DDoS : la probabilité de recevoir une attaque de ce type est faible, l'impact est élevé seulement pour un relativement court instant et le coût pour s'en protéger est élevé.
+
+# Validation
+* L'utilisateur root n'est pas accéssible via ssh.
+* Les services ne savent communiquer que avec les autres services avec lesquels ils ont une nécessité de communiquer. Ex: seuls le mail et le web savent communiquer avec la db sur le port 3306, les services mail, web, SOA externe et DB ne savent pas communiquer avec le SOA interne.
+
+# Surveillance et maintenance à long terme
+* Surveiller les CVE liées aux services utilisés, par example en cherchant [ici](https://cve.mitre.org/cve/search_cve_list.html).
+* Mettre régulièrement à jour les services utilisés.
+
