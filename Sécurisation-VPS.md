@@ -134,4 +134,7 @@ restart: on-failure
 # Surveillance et maintenance à long terme
 * Surveiller les CVE liées aux services utilisés, par example en cherchant [ici](https://cve.mitre.org/cve/search_cve_list.html).
 * Mettre régulièrement à jour les services utilisés.
+* Surveiller les connections ssh avec la commande `last` pour voir si il y a des activités suspectent (nouvelle IP de connection, connection en dehors des heures de travails,..).
+* `sudo cat /var/log/auth.log` permet également de voir les connections ssh mais aussi les accès au sudo ainsi que les commandes executées (ajouter ` | grep sudo` pour afficher uniquement les accès sudo).
+* Un attaquant peut aussi laisser des traces dans l'historique des commandes bash/fish/zsh/..
 
