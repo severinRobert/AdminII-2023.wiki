@@ -137,4 +137,5 @@ restart: on-failure
 * Surveiller les connections ssh avec la commande `last` pour voir si il y a des activités suspectent (nouvelle IP de connection, connection en dehors des heures de travails,..).
 * `sudo cat /var/log/auth.log` permet également de voir les connections ssh mais aussi les accès au sudo ainsi que les commandes executées (ajouter ` | grep sudo` pour afficher uniquement les accès sudo).
 * Un attaquant peut aussi laisser des traces dans l'historique des commandes bash/fish/zsh/..
+* `ps -A` permet de lister tous les processus en train de tourner sur le serveur, ça peut être intéressant de vérifier la légitimité des processus et de faire un script qui vérifie par la suite si de nouveaux processus inconnu ce sont lancé.
 
