@@ -96,7 +96,7 @@ sudo ls
 
 # Supprimer vos accès à l'utilisateur root
 rm /root/.ssh/authorized_keys
-```
+``` bash
 
 #Routage
 
