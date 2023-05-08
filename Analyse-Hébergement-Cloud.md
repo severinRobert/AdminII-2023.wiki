@@ -65,13 +65,7 @@ Pour l'aspect durable, les services serverless permettent un coût adapté à la
 Notre service a également soutenu la cause écologique car Microsoft a annoncé qu'ils atteindraient un bilan carbone nul d'ici 2030 et ont lancé un programme pour aider les clients à réduire leur propre empreinte carbone. Ils ont également lancé un programme d'achat d'énergie renouvelable pour alimenter leurs centres de données.
 
 
-
-# Eléments concernant la sécurité 
--Utilisation nécessaire d'un VPN pour avoir une connexion sécurisé<br>
--Mise en place d'une authentification forte pour chaque utilisateur en veillant à restreindre les droits au maximum<br>
--Maintenance des logiciels de sécurité (Fire-wall, anti-malware etc..)<br>
-
-## Intégration de la sécurité au projet 
+# Intégration de la sécurité au projet 
 Une fois finalisé, notre projet contiendra les stocks de woodytoys, des informations confidentielles sur la clientèle ou le personnel de l'entreprise.
 
 Il faut donc que nous prenions en considération les risques de nos choix et les contre-mesures à adopter.
@@ -82,7 +76,7 @@ Nous voulons limiter un maximum les accès non-autorisés sur le réseau de l'en
 Et c'est pour cela que notre DNS passe les test de MXToolsbox et DNSSEC et est maintenu à jour.
 De plus nous avons mis en place un système d'authentification décrit plus bas.
 
-# Authentification
+## Authentification
 Pour accéder à nos fichiers de projet, il faut être un utilisateur approuvé, via une authentification par clef SSH.
 
 Si la vérification échoue, l'utilisateur se verra refuser la connexion.
@@ -110,7 +104,7 @@ rm /root/.ssh/authorized_keys
 
 De plus notre DB est isolé sur son propre réseau docker, avec un système de gestion de privilèges pour le droit des utilisateurs.  
 
-# Routage
+## Routage
 
 De plus le projet est constitué de plusieurs sous-réseaux Docker reliés entre-eux grâce à une configuration supplémentaire effectuée grâce à un router.sh affiché ci-dessus
 
@@ -157,7 +151,7 @@ iptables -I FORWARD -p udp --match multiport -s $SOA_INTERNE --sports 53 -d $USE
 Grâce à ces réglages, l'entreprise est protégée des intrusions extérieures virtuelles, quant aux intrusions physiques, un badge d'accès permettra à l'entreprise de ne pas être sabotée.
 
 
-# Robustesse et Redondance :
+## Robustesse et Redondance :
 
 Pour l'instant, le projet étant séparé en différents sous-réseaux Docker, si un service est corrompu cela ne touchera pas directement les autres mais néanmoins, n'ayant pas encore de rendondance, le réseau sera impacté.
 
