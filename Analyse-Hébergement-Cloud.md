@@ -79,7 +79,8 @@ Pour accéder à nos fichiers de projet, il faut être un utilisateur approuvé,
 Si la vérification échoue, l'utilisateur se verra refuser la connexion.
 
 Pour ajouter un utilisateur privilégié, il faut, une fois connecté, entrer ces lignes dans l'invite de commandes.
-```# Créer l'utilisateur
+```bash
+# Créer l'utilisateur
 adduser $USER
 
 # Copier la config ssh dans l'utilisateur
@@ -96,7 +97,7 @@ sudo ls
 
 # Supprimer vos accès à l'utilisateur root
 rm /root/.ssh/authorized_keys
-``` bash
+```
 
 #Routage
 
