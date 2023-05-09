@@ -51,8 +51,12 @@ Et enfin nous pouvons signer la zone grâce à la ligne suivante :
 dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INCREMENT -o l1-3.ephec-ti.be -t db.l1-3.ephec-ti.be
 ```
 
-Nous pouvons à présent vérifier notre site sur DNSSEC Analyzer : 
+Nous pouvons à présent vérifier notre site sur DNSSEC Analyzer : <br>
 ![image](https://user-images.githubusercontent.com/92713802/237007570-fa94c552-bf42-4168-a3c5-6ecd951b8b21.png)
+
+Ou sur MxToolbox : <br>
+![image](https://user-images.githubusercontent.com/92713802/237007881-650e62eb-fbe1-4efd-a6db-5fe10b50ce5e.png)
+
 
 
 
