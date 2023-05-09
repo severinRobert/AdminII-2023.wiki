@@ -55,8 +55,7 @@ Nous pouvons à présent vérifier notre site sur DNSSEC Analyzer : <br>
 ![image](https://user-images.githubusercontent.com/92713802/237007570-fa94c552-bf42-4168-a3c5-6ecd951b8b21.png)
 
 Ou sur MxToolbox : <br>
-![image](https://user-images.githubusercontent.com/92713802/237007881-650e62eb-fbe1-4efd-a6db-5fe10b50ce5e.png)
-
+![image](https://user-images.githubusercontent.com/92713802/237007926-5487537d-fd11-43a4-89ae-9d90ab1d50c2.png)
 
 
 
