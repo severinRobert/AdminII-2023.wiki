@@ -74,15 +74,17 @@ Les restrictions sur ce que les utilisateurs authentifiés sont autorisés à fa
 
 ## Quels sont les risques résiduels ? 
 
-- Les risques liés à l'erreur humaine 
-- Les failles de sécurité des fournisseurs tiers 
-- Les vulnérabilités non corrigées 
+- Les risques liés aux erreurs humaines 
+- Les failles de sécurité des fournisseurs extérieur
 - Les attaques qui exploitent des vulnérabilités inconnues et non corrigées
 - Les catastrophes naturelles
-- Les actes de malveillance internes 
+- Les actes de malveillance/délinquance internes aux sociétés
 
 ## Validation des contres mesures
-***  
+- Http est redirigé automatiquement vers Https 
+- Non accès des ports de la db depuis le vps (ouvert dans le docker)
+- Connexion à la base de donnée impossible sauf via l'ip du web 
+  
 # Mail interne (Source : chat GPT) 
 
 ### 📍Attaques physiques
