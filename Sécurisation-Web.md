@@ -85,7 +85,7 @@ Les restrictions sur ce que les utilisateurs authentifiés sont autorisés à fa
 - On ne peut pas accéder aux ports de la db depuis le vps ( ils sont ouverts dans le docker).
 - On ne peut pas se connecter à la base de donnée sauf via l'ip du web.
   
-# Mail interne (Source : chat GPT) 
+# Base de Donnée interne (Source : chat GPT) 
 
 ### 📍Attaques physiques
 Les attaques physiques sont des tentatives pour accéder physiquement à l'emplacement où la base de données est stockée et la manipuler ou la voler. Cela peut inclure le vol de disques durs, l'installation de logiciels malveillants sur le serveur de la base de données ou la modification des configurations du serveur.
@@ -117,6 +117,8 @@ Les attaques d'ingénierie sociale peuvent être utilisées pour obtenir des inf
 - Instruire et conscientiser les employés de se méfier
 
 
+Web interne 
+Sécurisé parce que .. 
 
 
   
