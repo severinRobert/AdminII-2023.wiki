@@ -81,6 +81,8 @@ Les restrictions sur ce que les utilisateurs authentifiés sont autorisés à fa
 - Les catastrophes naturelles
 - Les actes de malveillance internes 
 
+## Validation des contres mesures
+***  
 # Mail interne (Source : chat GPT) 
 
 ### 📍Attaques physiques
