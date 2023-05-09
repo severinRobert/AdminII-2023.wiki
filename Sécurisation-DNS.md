@@ -66,3 +66,6 @@ Nous pouvons à présent vérifier notre site sur DNSSEC Analyzer : <br>
 Ou sur MxToolbox : <br>
 ![image](https://user-images.githubusercontent.com/92713802/237008044-08d7ed38-3a72-4423-99a0-2337e25ea4ac.png)
 
+
+
+Le site est également hébergé en HTTPS comme vous pouvez le constater [ici](https://www.l1-3.ephec-ti.be/)
