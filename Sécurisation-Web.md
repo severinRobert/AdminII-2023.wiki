@@ -81,9 +81,9 @@ Les restrictions sur ce que les utilisateurs authentifiés sont autorisés à fa
 - Les actes de malveillance/délinquance internes aux sociétés
 
 ## Validation des contres mesures
-- Http est redirigé automatiquement vers Https 
-- Non accès des ports de la db depuis le vps (ouvert dans le docker)
-- Connexion à la base de donnée impossible sauf via l'ip du web 
+- On ne peut pas accéder en http au site, on est redirigé en https. 
+- On ne peut pas accéder aux ports de la db depuis le vps ( ils sont ouverts dans le docker).
+- On ne peut pas se connecter à la base de donnée sauf via l'ip du web.
   
 # Mail interne (Source : chat GPT) 
 
