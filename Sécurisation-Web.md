@@ -1,5 +1,11 @@
 # Sécurité Web et Base de donnée
 
+## Que doit on protéger ? 
+
+- Les valeurs de la base de donnée 
+- Les visiteurs de la page web 
+- Les serveurs web et de base de donnée
+
 ## Qu'elles sont les menaces ? [(1)](https://www.one.com/fr/securite-de-site-web) 
 
 ### 📍Les malwares  
