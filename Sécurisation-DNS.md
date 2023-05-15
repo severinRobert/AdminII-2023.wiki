@@ -38,9 +38,9 @@ Notre SOA sera configuré afin de ne pas effectuer de résolution de nom de doma
 Grâce à DNSSEC, nous savons que le réseau est sécurisé et robuste face au DNS poisoning.
 
 Lorsque nous parlons de "réseau sécurisé" cela fait référence à:
--Une restriction des IPs autorisées au sein de notre réseau d'entreprise afin de limiter les accès qu'aux personnels autorisés
--La mise en place de pare-feu afin de limiter les accès depuis l'extérieur 
--Une sensibilisation des utilisateurs de notre entreprise afin que ceux-ci suivent les bonnes pratiques en terme de sécurité face au phishing et à les encourager à utiliser des mots de passe d'authentification forts et robustes (éviter les mots de passes répétitifs, trop courts, trop simples qui seraient une vulnérabilité face au force brute)
+1. Une restriction des IPs autorisées au sein de notre réseau d'entreprise afin de limiter les accès qu'aux personnels autorisés
+1. La mise en place de pare-feu afin de limiter les accès depuis l'extérieur 
+1. Une sensibilisation des utilisateurs de notre entreprise afin que ceux-ci suivent les bonnes pratiques en terme de sécurité face au phishing et à les encourager à utiliser des mots de passe d'authentification forts et robustes (éviter les mots de passes répétitifs, trop courts, trop simples qui seraient une vulnérabilité face au force brute)
 
 
 De plus pour contre-carrer toutes usurpations d'identités, notre système de clefs nous permet de vérifier l'authenticité des réponses.
