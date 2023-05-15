@@ -40,6 +40,7 @@ Grâce à DNSSEC, nous savons que le réseau est sécurisé et robuste face au D
 Lorsque nous parlons de "réseau sécurisé" cela fait référence à:
 1. Une restriction des IPs autorisées au sein de notre réseau d'entreprise afin de limiter les accès qu'aux personnels autorisés
 1. La mise en place de pare-feu afin de limiter les accès depuis l'extérieur 
+1. Un monitoring de l'activité DNS afin de pouvoir consulter les tentatives, leur nombre, leur provenance et toutes autres activités suspectes.
 1. Une sensibilisation des utilisateurs de notre entreprise afin que ceux-ci suivent les bonnes pratiques en terme de sécurité face au phishing et à les encourager à utiliser des mots de passe d'authentification forts et robustes (éviter les mots de passes répétitifs, trop courts, trop simples qui seraient une vulnérabilité face au force brute)
 
 
@@ -80,12 +81,20 @@ Et enfin nous pouvons signer la zone grâce à la ligne suivante :
 dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INCREMENT -o l1-3.ephec-ti.be -t db.l1-3.ephec-ti.be
 ```
 
+## Validation des contre-mesures:
+
 Nous pouvons à présent vérifier notre site sur DNSSEC Analyzer : <br>
 ![image](https://user-images.githubusercontent.com/92713802/237007570-fa94c552-bf42-4168-a3c5-6ecd951b8b21.png)
 
 Ou sur MxToolbox : <br>
 ![image](https://user-images.githubusercontent.com/92713802/237008044-08d7ed38-3a72-4423-99a0-2337e25ea4ac.png)
 
+Grâce à ces deux tests en ligne, nous savons que notre réseau est résistant face aux DNS poisoning,spoofing.
 
+Une vérification des mots de passes des employés ainsi qu'un changement fréquent de ceux-ci nous permettra d'être résistants au forces brutes (Seul l'équipe informatique aura accès à ces informations)
+
+Des requêtes internes et externes pourront être effectuées afin de vérifier que les pares-feux et les listes d'IPs autorisées sont bien fonctionnels 
 
 Le site est également hébergé en HTTPS comme vous pouvez le constater [ici](https://www.l1-3.ephec-ti.be/)
+
+L'équipe informatique effectuera aussi des mises à jour régulières des logiciels utilisés afin d'éviter toutes exploitations de failles et vulnérabilités de versions antérieures 
