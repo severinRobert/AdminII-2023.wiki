@@ -1,6 +1,12 @@
 # Intégration de la sécurité au projet 
 Une fois finalisé, notre projet contiendra les stocks de woodytoys, des informations confidentielles sur la clientèle et le personnel de l'entreprise.
 
+Concrètement en interne, notre DNS devra restreindre les accès aux services de l'entreprise (Où seuls les IPs des employés seront autorisées) grâce au SOA interne.
+Il devra également leurs donner accès à internet via le résolveur.
+
+En externe, le DNS devra être configuré afin de rendre accessibles les différents services publics aux utilisateurs externes à l'entreprise via le SOA externe
+
+
 Il faut donc que nous prenions en considération les risques de nos choix et les contre-mesures à adopter afin que ni ces données, ni les biens de l'entreprise ne soient volés, usurpés.
 
 
@@ -18,7 +24,9 @@ Nous voulons limiter un maximum les accès non-autorisés sur le réseau de l'en
 | -------------- | ------------- | ---------- | --------------- |
 | DNS poisining |Élevé|Élevée|Mise en place du DNSSEC et MxToolbox|
 | DNS spoofing |Élevé|Élevée|Sécurisation du réseau et authentification via des clefs|
-| Déni de services| Haut| Moyenne| Mise en place d'assasin de spam, Mesures anti-DDOS|
+| Déni de services| Haut| Moyenne| Mise en place de pare-feux, Mesures anti-DDOS(Limitation de tentatives)|
+| Force Brute| Élevé| faible| Mot de passes forts, sensibilisation des employés|
+
 
 
 
@@ -26,8 +34,20 @@ Nous voulons limiter un maximum les accès non-autorisés sur le réseau de l'en
 
 Nous avons pris des mesures préventives en configurant notre DNS afin qu'il passe les test de DNSSEC.
 Des mises à jours sont régulièrement effectuées pour maintenir le système à jour.
+Notre SOA sera configuré afin de ne pas effectuer de résolution de nom de domaine.
 Grâce à DNSSEC, nous savons que le réseau est sécurisé et robuste face au DNS poisoning.
+
+Lorsque nous parlons de "réseau sécurisé" cela fait référence à:
+-Une restriction des IPs autorisées au sein de notre réseau d'entreprise afin de limiter les accès qu'aux personnels autorisés
+-La mise en place de pare-feu afin de limiter les accès depuis l'extérieur 
+-Une sensibilisation des utilisateurs de notre entreprise afin que ceux-ci suivent les bonnes pratiques en terme de sécurité face au phishing et à les encourager à utiliser des mots de passe d'authentification forts et robustes (éviter les mots de passes répétitifs, trop courts, trop simples qui seraient une vulnérabilité face au force brute)
+
+
 De plus pour contre-carrer toutes usurpations d'identités, notre système de clefs nous permet de vérifier l'authenticité des réponses.
+
+Grâce au système de clefs, chaque réponse DNS est certifiée authentique et intègre, grâce à une paire de clefs, une publique et une privée, une fois la réponse réçue un checksum peut-être effectué afin de recalculer si la clef privée reçue correspond bien à la clef publique de la zone DNS qui a envoyé la réponse.
+Aucune usurpation n'est donc possible.
+
 
 La création et mise en place des clefs se fait comme suit :
 Notre DNS étant unique, nous n'avons pas besoin de prendre le risque d'autoriser le transfert de zone.
