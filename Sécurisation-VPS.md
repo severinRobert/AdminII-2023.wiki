@@ -77,7 +77,7 @@ sudo fail2ban-client status [name-of-jail]
 
 ## Isolation des services
 Pour isoler les services au niveau du VPS on a simulé le [schéma réseau](https://github.com/severinRobert/AdminII-2023/wiki/Sch%C3%A9ma-VPS) en créant des réseaux docker et en implémentant un routage restrictif entre ces réseaux grâce à la commande `iptables`. Donc un service à accès que aux services dont il dépend pour son fonctionnement.
-* Création des différents réseaux
+* Création des différents réseaux Docker dans le docker-compose
 ```yml
 networks:
   DMZ_NET:
