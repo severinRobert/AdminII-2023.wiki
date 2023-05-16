@@ -8,6 +8,7 @@
 * Attaque par brute-force : essai de combinaison de mot en continue pour trouver le mot de passe d'accès au VPS.
 * DoS/DDoS : attaque par Deni de Service est le fait d'envoyer un grand nombre de requête à un serveur pour tenter de le mettre hors service. Cette attaque peut être dite 'ditribuée', des machines soit contrôlée par l'attaquant soit infectée envoient des requêtes à la cible en même temps.
 * Intrusion par une vulnérabilité d'un service présent sur le VPS : chaque service/programme installé sur le serveur est une possible faille de sécurité (voir CVE).
+* Intrusion par étape : l'attaquant peut essayer d'accéder à un service en trouvant une faille sur un autre service.
   
 # Risques
  Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
@@ -15,10 +16,13 @@
  brute-force | Moyenne | Fort | Elevé | Accès uniquement par clé ssh
  DoS    | Faible | Fort(sur une courte durée) | Faible | Mettre un firewall qui ne sert qu'à filtrer les requêtes
  Intrusion par vulnérabilité | Forte | Moyenne | Moyen | Suppression de tout ce qui n'est pas utile au bon fonctionnement des services et mettre à jour les services
+ Intrusion par étape | Forte | Moyen | Fort | Isoler le plus possible les services les uns des autres
 
 # Contre-mesures mises en place
 
 ## Sécurisation des accès
+
+### Création d'un utilisateur
 L'accès par mot de passe ssh n'a jamais été activé sur notre VPS
 ```bash
 # Créer l'utilisateur
@@ -41,8 +45,38 @@ rm /root/.ssh/authorized_keys
 # Vérifier que vous n'ayez plus accès à l'utilisateur root
 ssh root@$IP
 ```
+### Configuration de ssh
+Pour s'assurer de ne pas avoir accès au root via ssh, que l'authentification par mot de passe et que seul l'utilisateur qu'on utilise soit accéssible on ajoute/modifie ces trois lignes au fichier `/etc/ssh/sshd_config`.
+```
+PermitRootLogin no
+PasswordAuthentication no
+AllowUsers michel
+```
+
+### Configuration de fail2ban
+Pour se protéger contre les attaques par brute force sur nos services on install fail2ban et on le configure.
+```
+sudo apt install fail2ban
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+sudo vim /etc/fail2ban/jail.local
+
+  bantime  = 1h
+  findtime  = 10m
+  maxretry = 3
+
+  [sshd,apache-auth,apache-badbots,apache-noscript,apache-overflows,apache-nohome,postfix,dovecot]
+  enabled = true 
+
+sudo service fail2ban restart
+```
+Pour surveiller le status de fail2ban
+```
+sudo fail2ban-client status
+sudo fail2ban-client status [name-of-jail]
+```
 
 ## Isolation des services
+Pour isoler les services au niveau du VPS on a simulé le [schéma réseau](https://github.com/severinRobert/AdminII-2023/wiki/Sch%C3%A9ma-VPS) en créant des réseaux docker et en implémentant un routage restrictif entre ces réseaux grâce à la commande `iptables`. Donc un service à accès que aux services dont il dépend pour son fonctionnement.
 * Création des différents réseaux
 ```yml
 networks:
@@ -107,6 +141,11 @@ iptables -I FORWARD -p udp --match multiport -s $USER_NET -d $SOA_INTERNE --dpor
 iptables -I FORWARD -p tcp --match multiport -s $SOA_INTERNE --sports 53 -d $USER_NET -j ACCEPT
 iptables -I FORWARD -p udp --match multiport -s $SOA_INTERNE --sports 53 -d $USER_NET -j ACCEPT
 ```
+
+Voici un schéma qui résume les règles misent en place par le routage
+
+![Screenshot from 2023-05-16 10-51-21](https://github.com/severinRobert/AdminII-2023/assets/64019051/c6448834-dd19-41a6-9348-b3bfcd165801)
+
 * Vérifier que le routage est bien en place
 ```bash
 sudo iptables -L -n
