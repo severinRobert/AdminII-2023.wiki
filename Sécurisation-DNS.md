@@ -42,6 +42,7 @@ Lorsque nous parlons de "réseau sécurisé" cela fait référence à:
 1. La mise en place de pare-feu afin de limiter les accès depuis l'extérieur 
 1. Un monitoring de l'activité DNS afin de pouvoir consulter les tentatives, leur nombre, leur provenance et toutes autres activités suspectes.
 1. Une sensibilisation des utilisateurs de notre entreprise afin que ceux-ci suivent les bonnes pratiques en terme de sécurité face au phishing et à les encourager à utiliser des mots de passe d'authentification forts et robustes (éviter les mots de passes répétitifs, trop courts, trop simples qui seraient une vulnérabilité face au force brute)
+1. De plus nous avons utilisé un sous-domaine de notre domaine public dont la zone n'existe que dans le DNS interne pour limiter les intrusions.
 
 
 De plus pour contre-carrer toutes usurpations d'identités, notre système de clefs nous permet de vérifier l'authenticité des réponses.
