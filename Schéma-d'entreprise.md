@@ -31,4 +31,4 @@ Dans notre sous-réseau on y retrouve : <br>
 
 3) **LAN Zone** : La zone LAN ou la zone utilisateur va reprendre tous les sous-réseaux des différents utilisateurs du réseau interne (Direction, Secrétaria, Commercial, Atelier, Hangar, Compatibilité) 
 
-4) **Zone Base de Donnée** : C'est la zone dans laquelle va se trouver la base de donnée reprenant toutes les informations relatives aux sites et aux clients. Elle doit être accessible depuis l'extérieur afin que le site ait accès aux données mais elle ne peut pas être placer dans la DMZ car cela représente une trop grosse faille de sécurité. On va donc la mettre dans une zone à part afin qu'elle soit plus sécurisé. 
+4) **Zone Base de Donnée** : C'est la zone dans laquelle va se trouver la base de donnée reprenant toutes les informations relatives aux sites et aux clients. Elle doit être accessible par le serveur web afin que le site ait accès aux données mais elle ne peut pas être placer dans la DMZ car cela représente une trop grosse faille de sécurité. On va donc la mettre dans une zone à part afin qu'elle soit plus sécurisé. 
