@@ -192,6 +192,29 @@ Les attaques d'ingénierie sociale peuvent être utilisées pour obtenir des inf
 
 ## Qu'a t'on mis en place ?
 - Isolation de la base de donnée dans un sous réseau isolé des autres serveurs et donc sans aucun accès direct depuis internet 
+```
+networks:
+  DMZ_NET:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.0.0/24
+  DB_NET:
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.2.0.0/24
+  SECURED_NET:
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.0.0.0/24
+  USER_NET:
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.1.0.0/24
+```
 - Mise en place de droits restreints pour les utilisateurs de la DB. 
 ```
 <?php
