@@ -1,5 +1,7 @@
 
-![Capture d’écran 2023-03-09 à 21 06 55](https://user-images.githubusercontent.com/63249471/225047374-7e4c1d06-2824-4d77-83d3-259dbca939d5.png)
+![Capture d’écran 2023-05-20 à 11 14 45](https://github.com/severinRobert/AdminII-2023/assets/63249471/72e74c3a-8225-4405-a184-2e9a8a26f3fd)
+
+
 
 ## Explication du schéma du VPS
 
