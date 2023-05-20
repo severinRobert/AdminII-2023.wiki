@@ -82,9 +82,82 @@ Les restrictions sur ce que les utilisateurs authentifiés sont autorisés à fa
 
 ## Validation des contres mesures
 - On ne peut pas accéder en http au site, on est redirigé en https. 
+```
+<VirtualHost *:80>
+	#Adresse mail de l'administrateur
+	ServerAdmin he201811@students.ephec.be
+	#Nom du serveur
+	ServerName intranet.woodytoys.lab
+	#Redirect permanent / https://intranet.woodytoys.lab
+	DocumentRoot /var/www/intranet.woodytoys.lab/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+	#Adresse mail de l'administrateur
+	ServerAdmin he201811@students.ephec.be
+	#Nom du serveur
+	ServerName intranet.woodytoys.lab
+	DocumentRoot /var/www/intranet.woodytoys.lab/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+	
+	SSLEngine on
+	SSLCertificateFile /etc/ssl/certs/intranet.crt
+	SSLCertificateKeyFile /etc/ssl/certs/intranet.key
+</VirtualHost>
+```
 - On ne peut pas accéder aux ports de la db depuis le vps ( ils sont ouverts dans le docker).
+```
+expose:
+      - 3306
+```
+
 - On ne peut pas se connecter à la base de donnée sauf via l'ip du web.
+```
+# Connect Web with the DB
+iptables -I FORWARD -p tcp --match multiport -s $WEB -d $DB --dports 3306 -j ACCEPT
+iptables -I FORWARD -p tcp --match multiport -s $DB --sports 3306 -d $WEB -j ACCEPT
+```
   
+### Monitorer le site web ? 
+
+- S'assurer que les serveurs web et mail sont toujours UP : 
+```
+docker ps
+CONTAINER ID   IMAGE                      COMMAND                  CREATED          STATUS          PORTS                                                                                                                                                                                                                                                                      NAMES
+f02e0ba53529   adminii-2023_soa-externe   "docker-entrypoint.s…"   10 minutes ago   Up 10 minutes   0.0.0.0:53->53/tcp, 0.0.0.0:53->53/udp, :::53->53/tcp, :::53->53/udp, 953/tcp                                                                                                                                                                                              soa-externe
+e9191398e654   adminii-2023_web           "docker-php-entrypoi…"   2 days ago       Up 2 days       0.0.0.0:80->80/tcp, :::80->80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp                                                                                                                                                                                                   web
+8e479c7660c8   adminii-2023_mail          "/usr/bin/tini -- ba…"   2 days ago       Up 2 days       0.0.0.0:25->25/tcp, :::25->25/tcp, 0.0.0.0:110->110/tcp, :::110->110/tcp, 0.0.0.0:143->143/tcp, :::143->143/tcp, 24/tcp, 0.0.0.0:465->465/tcp, :::465->465/tcp, 485/tcp, 0.0.0.0:587->587/tcp, :::587->587/tcp, 990/tcp, 4190/tcp, 0.0.0.0:993->993/tcp, :::993->993/tcp   mail
+5a3d822583ce   alpine                     "ash -c 'apk update …"   2 days ago       Up 2 days                                                                                                                                                                                                                                                                                  atelier
+3dd4d11898b8   adminii-2023_soa-interne   "docker-entrypoint.s…"   2 days ago       Up 2 days       53/tcp, 953/tcp, 53/udp                                                                                                                                                                                                                                                    soa-interne
+bf98a6abcb1a   mysql:5.7                  "docker-entrypoint.s…"   2 days ago       Up 2 days       3306/tcp, 33060/tcp                                                                                                                                                                                                                                                        db
+```
+
+- Mise en place d'un outils de surveillance: Il existe de nombreux outils en ligne qui vous permettent de surveiller votre site web. Certains outils peuvent vérifier régulièrement la disponibilité de votre site, analyser les temps de chargement des pages et signaler tout problème de performances.
+
+- Journaux du serveur et Logs : Les journaux du serveur contiennent des informations détaillées sur les activités et les erreurs du serveur.
+
+```
+michel@adminII ~> docker exec -ti web bash
+root@e9191398e654:vim var/log/apache2 
+root@e9191398e654:/var/log/apache2# ls
+access.log  error.log  other_vhosts_access.log 
+```
+> **Accès (access logs)** : Ces fichiers enregistrent les informations sur les requêtes HTTP reçues par le serveur. Ils contiennent des détails tels que l'adresse IP du client, la date et l'heure de la requête, la méthode HTTP utilisée, l'URL demandée, le code de réponse HTTP, etc. Les fichiers d'accès vous permettent d'analyser le trafic sur votre serveur et de comprendre comment les utilisateurs interagissent avec votre site web.  
+> **Erreurs (error logs)** : Ces fichiers enregistrent les messages d'erreur générés par le serveur. Ils incluent des informations sur les erreurs de syntaxe de configuration, les erreurs de chargement de modules, les erreurs de requêtes, etc. Les fichiers d'erreurs vous aident à diagnostiquer et résoudre les problèmes qui se produisent sur votre serveur.  
+
+- Alertes : Configurez des alertes pour être informé immédiatement lorsque quelque chose ne va pas sur votre site web. 
+
+- Outils d'analyse : Les outils d'analyse du site web, tels que Google Analytics, donnent un aperçu détaillé des performances du site, du comportement des utilisateurs et de l'origine du trafic. La surveillance de ses données permet de détecter des problèmes potentiels, tels qu'une baisse du trafic ou des taux de rebond élevés.
+
+- Tests de charge : Les tests de charge simulent une charge élevée sur votre site web pour évaluer ses performances et sa stabilité. Ces tests permettent optimiser le site pour gérer une charge de trafic élevée. 
+
+- Se tenir au courant  : Se tenir aux courant des failles de sécurités afin de pouvoir faire évoluer le site. 
+
 # Base de Donnée interne (Source : chat GPT) 
 
 ### 📍Attaques physiques
@@ -117,8 +190,35 @@ Les attaques d'ingénierie sociale peuvent être utilisées pour obtenir des inf
 - Instruire et conscientiser les employés de se méfier
 
 
-Web interne 
-Sécurisé parce que .. 
+## Qu'a t'on mis en place ?
+- Isolation de la base de donnée dans un sous réseau isolé des autres serveurs et donc sans aucun accès direct depuis internet 
+- Mise en place de droits restreints pour les utilisateurs de la DB. 
+```
+<?php
+# Connexion à la base de données
+$db = mysqli_connect('10.2.0.2:3306', 'b2b', 'password', 'woodytoys') or die('Erreur de connection!');
+?>
+```
+```
+CREATE USER 'b2b'@'172.16.0.3' IDENTIFIED BY 'password';
+CREATE USER 'intranet'@'172.16.0.3' IDENTIFIED BY 'password';
+GRANT SELECT ON woodytoys.produit TO 'b2b'@'172.16.0.3';
+GRANT SELECT,INSERT ON woodytoys.produit TO 'intranet'@'172.16.0.3';
+```
+
+- Accès possible à la base de donnée que depuis l'ip du site web 
+
+```
+# Connect Web with the DB
+iptables -I FORWARD -p tcp --match multiport -s $WEB -d $DB --dports 3306 -j ACCEPT
+iptables -I FORWARD -p tcp --match multiport -s $DB --sports 3306 -d $WEB -j ACCEPT
+```
+
+
+
+
+
+
 
 
   
