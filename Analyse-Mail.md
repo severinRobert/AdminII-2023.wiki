@@ -13,7 +13,7 @@ En plus de ces deux adresses mail, chaque employé se voit attribuer une adresse
 
 Une documentation complète est préférable pour éviter à l'entreprise une surcharge de coût lié à la complexité de la solution trouvée. Une bonne documentation permettra aussi d'éviter des erreurs de configurations et donc des failles de sécurité.
 
-Woodytoys a besoin d'un serveur mail classique, donc solution personnalisable n'est pas requise. Les fonctionnalités requises sont  un MTA (Mail Transport Agent) et MDA (Mail Delivery Agent) qui comprennent la gestion d'utilisateurs et le stockage des mails.
+Woodytoys a besoin d'un serveur mail classique, donc solution personnalisable n'est pas requise. Les fonctionnalités requises sont  un MTA (Mail Transport Agent) et MDA (Mail Delivery Agent) qui comprennent la gestion d'utilisateurs et le stockage des mails. Woodytoys a besoin que ses employés puissent envoyer des mail entre eux, vers l'extérieur et pouvoir recevoir des mails de l'extérieur.
 
 # Solutions possibles
 ## SMTP
@@ -45,13 +45,12 @@ Pour ceux-ci nous avons choisit de travailler avec Dovecot car il s'implémente 
 * Installation et configuration du serveur mail Postfix (SMTP) et Dovecot (POP3/IMAP)
 * Définir un nom de domaine pour le service mail.
 * Attribution des adresses mails pour les employés et les différents services.
-* Stocker les informations d'accès des utilisateurs dans la base de données (adresses mail, mots de passe cryptés,..).
 * Tester l'envoi et la bonne réception d'un mail en local et en externe.
 * Chiffrement du mail lors de l'envoi et de sa réception.
 * Mettre en place un filtre anti-spam (SpamAssassin). 
 
 # Intégration du service
-Le serveur mail se trouvera dans la zone DMZ car il doit être accessible de l'extérieur. Les interlocuteurs du service seront les postes utilisateurs des employés (ordinateurs de bureau, personnel et même smartphone) via un client mail. Le serveur mail aura certains droits sur la base de données pour pouvoir enregistrer les utilisateurs ce qui permettra une migration des services sans perte de données.
+Le serveur mail se trouvera dans la zone DMZ car il doit être accessible de l'extérieur. Les interlocuteurs du service seront les postes utilisateurs des employés (ordinateurs de bureau, personnel et même smartphone) via un client mail. Les mails sont enregistrés dans des fichiers mbox.
  
 
 # Sources
