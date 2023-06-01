@@ -209,7 +209,7 @@ Après quelques ajustements et en prenant le plus utile des deux tutoriels, nous
 Nous avons également perdu du temps sur une erreur de manipulation nous obligeant à devoir tout recommencer, ainsi le mélange des deux tutoriels n'était plus totalement identique à avant.
 
 
-## Les solutions : 
+## # Les solutions : 
 
 Après avoir consulté plusieurs forums et tutos, nous sommes arrivés à la conclusion que seul notre DMARC était mal configuré car notre DKIM, lui, fonctionnait sur chaque configuration différente des tutos.
 
