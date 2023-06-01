@@ -214,7 +214,7 @@ Nous avons également perdu du temps sur une erreur de manipulation nous obligea
 Après avoir consulté plusieurs forums et tutos, nous sommes arrivés à la conclusion que seul notre DMARC était mal configuré car notre DKIM, lui, fonctionnait sur chaque configuration différente des tutos.
 
 Nous savons que c'est en lien avec la sécurité de notre service mail mais pour autant, malgré nos efforts, la configuration est restée incomplète.
-Peut-être que notre syntaxe est dépassée, obsolète.
+Peut-être que notre syntaxe est dépassée, obsolète.<br>
 Par crainte de faire plus de dégats, nous n'avons pas voulu recommencer la configuration à zéro, l'ayant déjà fait une fois, cela ne nous est pas semblé utile de recommencer.
 
 
