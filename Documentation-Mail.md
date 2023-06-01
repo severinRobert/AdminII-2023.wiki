@@ -5,49 +5,42 @@
 .
 ├── DMZ
 │   └── Mail
+│       ├── dkim
+│       │   ├── internalhosts
+│       │   ├── Keytable
+│       │   ├── l1-3.ephec-ti.be.dkim.private
+│       │   ├── l1-3.ephec-ti.be.dkim.txt
+│       │   ├── opendkim.conf
+│       │   ├── SigningTable
+│       ├── dmarc
+│       │   ├──ignore.hosts
+│       │   ├──opendmarc.conf
+│       ├──mailbox
+│       │   ├──b2b
+│       │   ├──contact
 │       ├── Dockerfile
-│       ├── dovecot
-│       │   ├── 10-auth.conf
-│       │   ├── 10-mail.conf
-│       │   ├── 10-master.conf
-│       │   ├── 10-ssl.conf
-│       │   ├── 15-mailboxes.conf
-│       │   ├── 20-lmtp.conf
-│       │   ├── auth-passwdfile.inc
-│       │   ├── auth-system.conf.ext
-│       │   └── dovecot.conf
-│       ├── mailbox
-│       │   ├── atelier
-│       │   ├── commerciaux
-│       │   ├── compta
-│       │   ├── contact
-│       │   ├── direction
-│       │   └── secretariat
-│       └── postfix
-│           ├── main.cf
-│           ├── master.cf
-│           └── virtual
-└── docker-compose.yml
+│       ├── dovecot.conf
+│       ├── main.cf
+│       ├── master.cf
+
 ```
 
 
 Dans le répertoire mail se trouvent les différents fichiers relatifs au service Mail à savoir : 
 
-Les fichiers relatifs à Dovecot (serveur IMAP qui permet de stocker les emails et les pièces jointes dans le serveur de messagerie après les avoir ouverts) : 
-- Le fichier `10-mail.conf` qui indique où se trouve la boite mail. 
-- Le fichier `10-master.conf` qui définit les protocoles utilisés et fait le lien entre Dovecot et Postfix.
-- Le fichier `20-lmtp.conf` qui définit l’utilisation d’un `filtre Sieve` (Server Side Mail Filtering) et de l’utilisation du `protocol LMTP` (Local Mail Transfer Protocol )
-- Le fichier `15-mailboxes.conf`qui sert à définir les boîtes aux lettres et les dossiers disponibles pour les utilisateurs du serveur.
+Les fichiers relatifs à **Dovecot **(serveur IMAP qui permet de stocker les emails et les pièces jointes dans le serveur de messagerie après les avoir ouverts) : 
+
 - Le fichier `dovecot.conf`qui est le fichier de configuration principal de Dovecot. 
 
-Les fichiers relatifs à Postfix (MTA) : 
+- Le fichier `main.cf` le mentionne pour préciser quel est le type de SASL utilisé.
+
+Les fichiers relatifs à **Postfix **(MTA) : 
 - Le fichier `main.cf`, qui est le fichier de configuration principal de Postfix, reprend le nom de domaine. 
 - Le fichier `master.cf` qui définit les processus de gestion des emails (réception, transmission, traitement..)
-- Le fichier `virtual` qui reprend les adresses et les mdp des utilisateurs 
 
-Les fichiers relatifs à la `mailbox` à savoir là où on reçoit les mails selon l’utilisateur à qui il a été envoyé. 
+Les fichiers relatifs à la `**mailbox**` à savoir là où on reçoit les mails selon l’utilisateur à qui il a été envoyé. 
 
-Le fichier `Dockerfile` permet d’actualiser les user sans les recharger à chaque fois. 
+Le fichier `**Dockerfile**` permet d’actualiser les user sans les recharger à chaque fois. 
 
 ## Modification du service
 
@@ -56,17 +49,16 @@ Le fichier `Dockerfile` permet d’actualiser les user sans les recharger à cha
 
 ### Ajouter un utilisateur
 
-Pour ajouter un utilisateur à notre service mail, il suffit d'ajouter celui-ci dans le fichier virtual situé dans l'arborescence “DMZ/mail/virtual”
-Pour ce faire, il faut entrer l'adresse mail relative à cet utilisateur, laisser un espace, et rentrer le nom de l'utilisateur souhaité.
+Pour ajouter un utilisateur à notre service mail, il suffit d'ajouter celui-ci dans le fichier Dockerfile à la suite des autres, situé dans l'arborescence “DMZ/mail/Dockerfile”
+Pour ce faire, il faut compléter la ligne de code suivante:
 
-Une fois cela fait, il faut également rajouter dans le dockerfile lié au mail la commande "RUN adduser *nomutilisateur*" .
+```RUN useradd -rm -p $(openssl passwd -1 NomUtilisateur) NomUtilisateur```
 
-Il faudra aussi compléter la ligne "command bash: ..." dans le service mail par la phrase suivante : "&& chown *nomutilisateur* /var/mail/*nomutilisateur*".
-Cette ligne se situe dans le fichier docker-compose interne.yml, lui même situé à la racine du projet.
+
 
 ### Pour la modification ou suppression d'utilisateur
 
-Vérifier que vous ayez bien suivi les étapes ci-dessus pour la modification de son nom d'utilisateur ou son adresse mail, pour la suppression il vous suffira d'effacer l'utilisateur des trois fichiers cités plus haut.
+Vérifier que vous ayez bien suivi les étapes ci-dessus pour la modification de son nom d'utilisateur ou son adresse mail, pour la suppression il vous suffira d'effacer l'utilisateur du Dockerfile cités plus haut.
 
 Afin que le projet prenne compte de vos modifications veuillez relancer le service via la commande "Docker compose up --force recreate mail".
 
@@ -133,3 +125,96 @@ set header_cache = ~/.cache/mutt        # Configure le cache
 * `doveconf 1>/dev/null && echo $?` : Permet de vérifier la configuration de dovecot.
 * `service dovecot status` : Permet de voir si le service tourne au niveau du conteneur Docker.
 * `docker exec mail ls /etc/dovecot` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
+
+
+## Analyse complémentaire :
+
+Notre groupe n'ayant pas réussi à faire fonctionner entièrement le service mail, nous avons décidé de produire une documentation expliquant les différentes approches, les problèmes rencontrés ainsi que les diverses solutions possibles.
+
+Le service mail fonctionne en interne sans problème, il arrive à recevoir depuis l'extérieur mais nous n'avons pas réussi à envoyer vers l'extérieur.
+Nous arrivions à configurer soit DKIM et DMARC (avec quelques erreurs) soit nous mettions en place le SASL mais nous ne sommes pas arrivés à faire cohabiter les deux au même moment dans notre réseau.
+
+# Les différentes approches et les problèmes rencontrés : 
+
+Nous avons parcouru plusieurs forums et tutos afin de surmonter l'obstacle.
+
+Tout d'abord nous avons suivi le [tutoriel Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-dkim-with-postfix-on-debian-wheezy).
+
+Nous proposant une configuration de notre fichier opendkim.conf
+
+```
+AutoRestart             Yes
+AutoRestartRate         10/1h
+UMask                   002
+Syslog                  yes
+SyslogSuccess           Yes
+LogWhy                  Yes
+
+Canonicalization        relaxed/simple
+
+ExternalIgnoreList      refile:/etc/opendkim/TrustedHosts
+InternalHosts           refile:/etc/opendkim/TrustedHosts
+KeyTable                refile:/etc/opendkim/KeyTable
+SigningTable            refile:/etc/opendkim/SigningTable
+
+Mode                    sv
+PidFile                 /var/run/opendkim/opendkim.pid
+SignatureAlgorithm      rsa-sha256
+
+UserID                  opendkim:opendkim
+
+Socket                  inet:12301@localhost
+```
+
+Après création des différents fichiers et le suivi du tuto, nous parvenions à avoir un DKIM up mais notre DMARC était perpétuellement dead.
+
+Nous nous sommes donc rabattus sur un autre tutoriel du site de [Peter Molnar](https://petermolnar.net/article/howto-spf-dkim-dmarc-postfix/)
+
+
+La marche à suivre était similaire, à l'exception des noms de fichier.
+
+La configuration était semblable aussi
+
+```
+Socket local:/var/spool/postfix/private/opendkim
+Syslog yes
+UMask 002
+UserID postfix
+
+Selector mail
+Mode sv
+SubDomains yes
+AutoRestart yes
+Background yes
+Canonicalization relaxed/relaxed
+DNSTimeout 5
+SignatureAlgorithm rsa-sha256
+X-Header yes
+Logwhy yes
+
+InternalHosts /etc/internalhosts
+KeyTable /etc/opendkim/keytable
+SigningTable refile:/etc/opendkim/signtable
+
+OversignHeaders From
+```
+
+En les comparant de plus près, on remarque que la syntaxe n'est pas totalement identique.
+On voit aussi que le premier tuto nous demande de créer un fichier pour le PID de notre service, le deuxième non.
+
+De plus on remarque que dans le fichier Keytable qu'ils nous demandent de remplir, la notation du domaine n'est pas similaire, dans Digital Ocean le nom de domaine est précédé de " mail_ " ce qui n'est pas le cas dans le deuxième, rendant la tâche de configurer correctement le service plus difficile.
+
+Après quelques ajustements et en prenant le plus utile des deux tutoriels, nous sommes parvenus à faire fonctionner DKIM et DMARC mais sans l'ajout de la connexion SASL SMTP, une fois celle-ci mise en place, notre DKIM et DMARC ne fonctionnait plus.
+
+Nous avons également perdu du temps sur une erreur de manipulation nous obligeant à devoir tout recommencer, ainsi le mélange des deux tutoriels n'était plus totalement identique à avant.
+
+
+# Les solutions : 
+
+Après avoir consulté plusieurs forums et tutos, nous sommes arrivés à la conclusion que seul notre DMARC était mal configuré car notre DKIM, lui, fonctionnait sur chaque configuration différente des tutos.
+
+Nous savons que c'est en lien avec la sécurité de notre service mail mais pour autant, malgré nos efforts, la configuration est restée incomplète.
+Peut-être que notre syntaxe est dépassée, obsolète.
+Par crainte de faire plus de dégats, nous n'avons pas voulu recommencer la configuration à zéro, l'ayant déjà fait une fois, cela ne nous est pas semblé utile de recommencer.
+
+
