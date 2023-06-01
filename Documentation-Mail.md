@@ -34,7 +34,7 @@ Les fichiers relatifs à **Dovecot** (serveur IMAP qui permet de stocker les ema
 
 - Le fichier `main.cf` le mentionne pour préciser quel est le type de SASL utilisé.
 
-Les fichiers relatifs à **Postfix **(MTA) : 
+Les fichiers relatifs à **Postfix** (MTA) : 
 - Le fichier `main.cf`, qui est le fichier de configuration principal de Postfix, reprend le nom de domaine. 
 - Le fichier `master.cf` qui définit les processus de gestion des emails (réception, transmission, traitement..)
 
