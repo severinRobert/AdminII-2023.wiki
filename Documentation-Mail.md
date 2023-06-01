@@ -28,7 +28,7 @@
 
 Dans le répertoire mail se trouvent les différents fichiers relatifs au service Mail à savoir : 
 
-Les fichiers relatifs à **Dovecot **(serveur IMAP qui permet de stocker les emails et les pièces jointes dans le serveur de messagerie après les avoir ouverts) : 
+Les fichiers relatifs à **Dovecot** (serveur IMAP qui permet de stocker les emails et les pièces jointes dans le serveur de messagerie après les avoir ouverts) : 
 
 - Le fichier `dovecot.conf`qui est le fichier de configuration principal de Dovecot. 
 
@@ -38,9 +38,9 @@ Les fichiers relatifs à **Postfix **(MTA) :
 - Le fichier `main.cf`, qui est le fichier de configuration principal de Postfix, reprend le nom de domaine. 
 - Le fichier `master.cf` qui définit les processus de gestion des emails (réception, transmission, traitement..)
 
-Les fichiers relatifs à la `**mailbox**` à savoir là où on reçoit les mails selon l’utilisateur à qui il a été envoyé. 
+Les fichiers relatifs à la **mailbox** à savoir là où on reçoit les mails selon l’utilisateur à qui il a été envoyé. 
 
-Le fichier `**Dockerfile**` permet d’actualiser les user sans les recharger à chaque fois. 
+Le fichier **Dockerfile** permet d’actualiser les user sans les recharger à chaque fois. 
 
 ## Modification du service
 
