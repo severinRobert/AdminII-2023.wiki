@@ -204,7 +204,7 @@ On voit aussi que le premier tuto nous demande de créer un fichier pour le PID 
 
 De plus on remarque que dans le fichier Keytable qu'ils nous demandent de remplir, la notation du domaine n'est pas similaire, dans Digital Ocean le nom de domaine est précédé de " mail_ " ce qui n'est pas le cas dans le deuxième, rendant la tâche de configurer correctement le service plus difficile.
 
-Après quelques ajustements et en prenant le plus utile des deux tutoriels, nous sommes parvenus à faire fonctionner DKIM et DMARC mais sans l'ajout de la connexion SASL SMTP, une fois celle-ci mise en place, notre DKIM et DMARC ne fonctionnait plus.
+Après quelques ajustements et en prenant le plus utile des deux tutoriels, nous sommes parvenus à faire fonctionner DKIM et DMARC mais sans l'ajout de la connexion SASL SMTP, une fois celle-ci mise en place, notre DMARC ne fonctionnait plus.
 
 Nous avons également perdu du temps sur une erreur de manipulation nous obligeant à devoir tout recommencer, ainsi le mélange des deux tutoriels n'était plus totalement identique à avant.
 
