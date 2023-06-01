@@ -137,7 +137,7 @@ Nous arrivions à configurer soit DKIM et DMARC (avec quelques erreurs) soit nou
 ## Les différentes approches et les problèmes rencontrés : 
 
 Nous avons parcouru plusieurs forums et tutos afin de surmonter l'obstacle.
-
+### Tutoriels Ocean Digital :
 Tout d'abord nous avons suivi le [tutoriel Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-dkim-with-postfix-on-debian-wheezy).
 
 Nous proposant une configuration de notre fichier opendkim.conf
@@ -167,7 +167,7 @@ Socket                  inet:12301@localhost
 ```
 
 Après création des différents fichiers et le suivi du tuto, nous parvenions à avoir un DKIM up mais notre DMARC était perpétuellement dead.
-
+### Tutoriel Peter Molnar :
 Nous nous sommes donc rabattus sur un autre tutoriel du site de [Peter Molnar](https://petermolnar.net/article/howto-spf-dkim-dmarc-postfix/)
 
 
@@ -198,7 +198,7 @@ SigningTable refile:/etc/opendkim/signtable
 
 OversignHeaders From
 ```
-
+### Conclusion :
 En les comparant de plus près, on remarque que la syntaxe n'est pas totalement identique.
 On voit aussi que le premier tuto nous demande de créer un fichier pour le PID de notre service, le deuxième non.
 
@@ -209,7 +209,7 @@ Après quelques ajustements et en prenant le plus utile des deux tutoriels, nous
 Nous avons également perdu du temps sur une erreur de manipulation nous obligeant à devoir tout recommencer, ainsi le mélange des deux tutoriels n'était plus totalement identique à avant.
 
 
-## # Les solutions : 
+## Les solutions : 
 
 Après avoir consulté plusieurs forums et tutos, nous sommes arrivés à la conclusion que seul notre DMARC était mal configuré car notre DKIM, lui, fonctionnait sur chaque configuration différente des tutos.
 
