@@ -127,14 +127,14 @@ set header_cache = ~/.cache/mutt        # Configure le cache
 * `docker exec mail ls /etc/dovecot` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
 
 
-## Analyse complémentaire :
+# Analyse complémentaire :
 
 Notre groupe n'ayant pas réussi à faire fonctionner entièrement le service mail, nous avons décidé de produire une documentation expliquant les différentes approches, les problèmes rencontrés ainsi que les diverses solutions possibles.
 
 Le service mail fonctionne en interne sans problème, il arrive à recevoir depuis l'extérieur mais nous n'avons pas réussi à envoyer vers l'extérieur.
 Nous arrivions à configurer soit DKIM et DMARC (avec quelques erreurs) soit nous mettions en place le SASL mais nous ne sommes pas arrivés à faire cohabiter les deux au même moment dans notre réseau.
 
-# Les différentes approches et les problèmes rencontrés : 
+## Les différentes approches et les problèmes rencontrés : 
 
 Nous avons parcouru plusieurs forums et tutos afin de surmonter l'obstacle.
 
@@ -209,7 +209,7 @@ Après quelques ajustements et en prenant le plus utile des deux tutoriels, nous
 Nous avons également perdu du temps sur une erreur de manipulation nous obligeant à devoir tout recommencer, ainsi le mélange des deux tutoriels n'était plus totalement identique à avant.
 
 
-# Les solutions : 
+## Les solutions : 
 
 Après avoir consulté plusieurs forums et tutos, nous sommes arrivés à la conclusion que seul notre DMARC était mal configuré car notre DKIM, lui, fonctionnait sur chaque configuration différente des tutos.
 
