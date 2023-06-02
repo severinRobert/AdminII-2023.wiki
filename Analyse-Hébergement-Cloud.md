@@ -1,19 +1,18 @@
 🖋 _**Réalisé par : Gaëtan Crabeels**_
 # Besoins techniques
-Le projet nécessite un hébergement cloud afin de pouvoir proposer ses différents services à distance.
+Le projet nécessite un hébergement de container Docker sur le cloud afin de pouvoir proposer ses différents services à distance.
 De plus, cet hébergement cloud devra être flexible afin de migrer facilement en cas de changement de fournisseur.
+Nous devrons choisir en fonction des besoins du projet si un serveur pour l'entièreté des services suffira ou s'il faudra en attribuer un par service.
+Il est également nécessaire de se renseigner sur le prix que cela va coûter voir si des options sont gratuites.
 
-Ce service proposera donc un accès sécurisé, grâce au protocole HTTPS, aux différentes fonctionnalités logées dans les containers Docker, utilisable via Azure CLI.
 # Besoins fonctionnelles
-1. Migration des différents containers Docker en l'équivalent Cloud
-2. Sécurisation de la connexion via un VPS ou grâce aux fonctionnalités proposées par le service d'hébergement
-3. Disponibilité du service Cloud
-4. Flexibilité adaptée aux besoins de l'entreprise
-5. Performance des services de l'entreprise
-6. Coût adapté à l'utilisation du service par l'entreprise
+Hébergement des services web, mail et DNS sur le cloud.
+Nos choisirons aussi un service proposant une bonne disponibilité car les services seront utilisés régulièrement.
+Le service choisi devra être flexible pour pouvoir s'adapter à l'évolution de l'entreprise.
+
 
 # Solutions d'hébergement possibles
-
+Pour le coté hébergement deux options s'offrent à nous 
 ## Conteneurs gérés
 Tout d'abord, parlons des différents services cloud tels que Amazon Elastic Container Service (ECS), Google Kubernetes Engine (GKE), Microsoft Azure Kubernetes Service (AKS) et DigitalOcean Kubernetes qui offrent des plateformes de conteneurs gérées et prennent en charge Docker.<br>
 
