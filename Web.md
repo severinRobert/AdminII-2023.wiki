@@ -37,7 +37,7 @@ La communication est assurée par une table de routage (iptables).
 ## Choix des différents serveurs [(1)](https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html) [(2)](https://www.webdevelopersnotes.com/web-servers-list)
 
 ### Critères de choix pour un serveur web  
-([(3)](https://www.twaino.com/definition/s/serveur-web/) [(25)](https://www.zdnet.fr/actualites/comment-choisir-un-serveur-d-applications-web-2124999.htm) _Chat GPT ("Quels sont les différents critères pour choisir un serveur web ?") [(26)](http://thleclere.free.fr/cms/index.php/en/knowledge-base/systems/apache/73-apache-et-la-repartition-de-charge )_)
+([(3)](https://www.twaino.com/definition/s/serveur-web/) [(4)](https://www.zdnet.fr/actualites/comment-choisir-un-serveur-d-applications-web-2124999.htm) _Chat GPT ("Quels sont les différents critères pour choisir un serveur web ?")_ 
 
 - **Performance** : Pour un site web, la performance d'un serveur web est indispensable. 
 
