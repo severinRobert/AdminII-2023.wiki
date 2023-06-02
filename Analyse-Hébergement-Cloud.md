@@ -66,5 +66,5 @@ Nous pourrons, en cas de problème, également bénéficier du support d'une com
 # Sources
 * [1] Frédéric C., (https://www.creatorpjs.com/fr/digital-ocean.html), 15 février 2022, consulté le 29 Mai 2023
 * [2] Microsoft, (https://azure.microsoft.com/fr-fr/pricing/calculator/), consulté le 29 Mai 2023
-* [3] Google Support, (https://support.google.com/a/answer/1247364?hl=fr&ref_topic=6142420&sjid=14457424913224720306-EU), consulté le 29 Mai 2023
+* [3] Google Support, (https://support.google.com/a/answer/1247364), consulté le 29 Mai 2023
 
