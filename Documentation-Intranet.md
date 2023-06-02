@@ -117,7 +117,7 @@ zone "0.0.172.in-addr.arpa." {
 	file "/etc/bind/db.172.0.0";
 };
 ```
-* Ajouter les fichiers créés au conteneur :
+* Ajouter les fichiers créés au conteneur dans les volumes :
 ```yml
       - ./trusted-zone/DNS/db.woodytoys.intranet:/etc/bind/db.woodytoys.intranet
       - ./trusted-zone/DNS/db.172.0.0:/etc/bind/db.172.0.0
