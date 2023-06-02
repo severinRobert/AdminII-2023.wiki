@@ -4,7 +4,7 @@ Le projet nécessite un hébergement de container Docker sur le cloud afin de pr
 De plus, cet hébergement cloud devra être flexible afin de migrer facilement en cas de changement de fournisseur.<br>
 <br>
 Nous devrons choisir en fonction des besoins du projet si un serveur pour l'entièreté des services suffira ou s'il faudra en attribuer un par service.
-Il est également nécessaire de se renseigner sur le prix que cela va coûter voir si des options sont gratuites.
+Il est également nécessaire de se renseigner sur le prix que cela va coûter voir si des options sont gratuites.<br>
 Certains de nos services devront être accessibles depuis l'extérieur du réseau de l'entreprise, il faudra donc assurer la sécurité de notre client.
 
 # Besoins fonctionnelles
