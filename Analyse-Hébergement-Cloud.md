@@ -18,6 +18,7 @@ Le service choisi devra être flexible pour pouvoir s'adapter à l'évolution de
 
 # Solutions d'hébergement possibles
 Pour le coté hébergement plusieurs options s'offrent à nous en prenant en compte le prix, la sécurité, la disponibilité, la flexibilité et l'administration possible du service.
+
 ## Infrastructure as a Service (IaaS)
 IaaS fournit une infrastructure de base composée de ressources virtuelles, telles que des machines virtuelles, des serveurs, du stockage et des réseaux.
 Il offre un contrôle total sur l'infrastructure, permettant aux utilisateurs de configurer et de gérer les ressources selon leurs besoins.
