@@ -166,7 +166,7 @@ UserID                  opendkim:opendkim
 Socket                  inet:12301@localhost
 ```
 
-Après création des différents fichiers et le suivi du tuto, nous parvenions à avoir un DKIM up mais notre DMARC était perpétuellement dead.
+Après création des différents fichiers et le suivi du tuto, nous parvenions à avoir un DMARC up mais notre DKIM était perpétuellement dead.
 ### Tutoriel Peter Molnar :
 Nous nous sommes donc rabattus sur un autre tutoriel du site de [Peter Molnar](https://petermolnar.net/article/howto-spf-dkim-dmarc-postfix/)
 
@@ -198,20 +198,50 @@ SigningTable refile:/etc/opendkim/signtable
 
 OversignHeaders From
 ```
+
+
+Au final, nous avons opté pour un mélange des deux après en suivant diverses pistes de forums sur le sujet.
+Notre configuration à présent ressemble à ça :
+
+```
+AutoRestart             Yes
+UMask                   007
+Syslog                  yes
+SyslogSuccess           Yes
+LogWhy                  Yes
+
+ExternalIgnoreList      refile:/etc/opendkim/internalhosts
+InternalHosts           refile:/etc/opendkim/internalhosts
+KeyTable                refile:/etc/opendkim/keytable
+SigningTable            refile:/etc/opendkim/signtable
+
+PidFile                 /var/run/opendkim/opendkim.pid
+SignatureAlgorithm      rsa-sha256
+
+UserID                  opendkim:opendkim
+```
+
+Nous avons décidé d'épurer un maximum les configurations superflue, avons donné les pleins droits à notre fichier pour éviter les soucis de permissions. 
+<br>
+Nous avons également rajouté notre IP de manière temporaire aux réseaux autorisés dans le fichier main.cf en ajoutant complétant la ligne suivante :
+```mynetworks = 172.16.0.0/24 127.0.0.0/8 [::1]/128``` avec notre adresse IP.
+Permettant ainsi le relay sans se soucier pour l'instant de la connexion SASL.
+<br> 
+Malgré cela, nous ne sommes pas arrivés à faire fonctionner SASL et DKIM/DMARC
 ### Conclusion :
 En les comparant de plus près, on remarque que la syntaxe n'est pas totalement identique.
 On voit aussi que le premier tuto nous demande de créer un fichier pour le PID de notre service, le deuxième non.
 
 De plus on remarque que dans le fichier Keytable qu'ils nous demandent de remplir, la notation du domaine n'est pas similaire, dans Digital Ocean le nom de domaine est précédé de " mail_ " ce qui n'est pas le cas dans le deuxième, rendant la tâche de configurer correctement le service plus difficile.
 
-Après quelques ajustements et en prenant le plus utile des deux tutoriels, nous sommes parvenus à faire fonctionner DKIM et DMARC mais sans l'ajout de la connexion SASL SMTP, une fois celle-ci mise en place, notre DMARC ne fonctionnait plus.
+Après quelques ajustements et en prenant le plus utile des deux tutoriels, nous sommes parvenus à faire fonctionner DMARC et DKIM sans l'ajout de la connexion SASL SMTP.
 
 Nous avons également perdu du temps sur une erreur de manipulation nous obligeant à devoir tout recommencer, ainsi le mélange des deux tutoriels n'était plus totalement identique à avant.
 
 
 ## Les solutions : 
 
-Après avoir consulté plusieurs forums et tutos, nous sommes arrivés à la conclusion que seul notre DMARC était mal configuré car notre DKIM, lui, fonctionnait sur chaque configuration différente des tutos.
+Après avoir consulté plusieurs forums et tutos, nous sommes arrivés à la conclusion que seul notre DKIM était mal configuré car notre DMARC, lui, fonctionnait sur chaque configuration différente des tutos.
 
 Nous savons que c'est en lien avec la sécurité de notre service mail mais pour autant, malgré nos efforts, la configuration est restée incomplète.
 Peut-être que notre syntaxe est dépassée, obsolète.<br>
