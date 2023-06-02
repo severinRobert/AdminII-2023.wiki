@@ -69,7 +69,7 @@ La communication est assurée par une table de routage (iptables).
 #### 📍Apache http server project
 > Représente 40.03% du marché en 2023 [(18)](https://fr.hostadvice.com/marketshare/server/)
 
-- **Performance** : La version 2.x comporte des optimisations permettant d'améliorer le débit du serveur et sa personnalisation. La plupart de ces améliorations sont activées par défaut.
+- **Performance[(25)](https://httpd.apache.org/docs/2.4/fr/misc/perf-tuning.html)** : La version 2.x comporte des optimisations permettant d'améliorer le débit du serveur et sa personnalisation. La plupart de ces améliorations sont activées par défaut.
 
 - **Système d'exploitation** [(6)](https://en.wikipedia.org/wiki/Apache_HTTP_Server) : Le serveur HTTP Apache tourne sous Microsoft Windows et type Unix
 
@@ -225,6 +225,8 @@ Les deux sites doivent se trouver dans la DMZ pour pouvoir être accessible depu
 [23] auteur non précisé ["LIGHTTPD"](https://boowiki.info/art/logiciel-multi-plateformes/lighttpd.html) sans date ( consulté le 1 juin 2023)
 
 [24] Alexandre MAROTEL ["SERVEUR APACHE : GUIDE COMPLET POUR DÉBUTANT"](https://www.twaino.com/blog/creation-site-web/serveur-apache/) sans date ( consulté le 1 juin 2023)
+
+[25] auteur non précisé ["Optimisation des performances d'Apache"](https://httpd.apache.org/docs/2.4/fr/misc/perf-tuning.html) sans date ( consulté le 1 juin 2023)
 
 
 
