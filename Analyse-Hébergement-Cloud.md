@@ -56,7 +56,7 @@ Nous avons choisi d'utiliser un service IaaS à savoir Digital Ocean.<br>
 
 Ce choix se justifie par le fait que Digital Ocean possède une documentation fournie et variée.
 Nous utiliserons le VPS afin d'avoir une connexion sécurisé pour l'entreprise.
-De plus sa politique de tarification est transparente: nous ne paions que pour ce que nous consommons.
+De plus sa politique de tarification est transparente: nous ne paions que pour ce que nous consommons.<br>
 Nous avons également besoin de son évolutivité et de sa diversité, à travers les différentes configurations possibles nous pourrons choisir celle qui convient le mieux à notre entreprise, afin de posséder une personnalisation et administration de notre réseau optimal.
 Nous pourrons, en cas de problème, également bénéficier du support d'une communauté active.
 
