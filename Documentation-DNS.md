@@ -147,7 +147,7 @@ zone "131.92.164.in-addr.arpa." {
 };
 ```
 
-Le fichier db.li-3.ephec-ti.be possède le Glue Reccord 
+Le fichier db.li-3.ephec-ti.be contient un ressource-record de type NS qui réfère au nom de la machine qui joue le rôle de name-serveur dans le domaine, un glue-record qui indique l'adresse du name-server du sous-domaine
 
 
 ```
@@ -182,7 +182,7 @@ mail._domainkey.l1-3.ephec-ti.be.       1800    IN      TXT     ( "v=DKIM1; h=sh
 _dmarc.l1-3.ephec-ti.be. 1800 IN TXT "v=DMARC1; p=reject; rua=mailto:contact@l1-3.ephec-ti.be"
 
 ```
-Le fichier  db.164.92.132 qui va chercher l'adresse Ip via le nom d'hôte. 
+Le fichier  db.164.92.132 PTR DNS est exactement l'inverse de l'enregistrement A  qui fournit l'adresse IP associée à un nom de domaine. Ils sont utilisés dans les recherches DNS inversées 
 
 ```
 $TTL 604800 ; 1 semaine
