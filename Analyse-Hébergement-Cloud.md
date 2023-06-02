@@ -51,8 +51,8 @@ En résumé, PaaS est axé sur le développement et le déploiement d'applicatio
 | SaaS (ex:Google Workspace)|69€/an [3]|Basse|Faible|Moyenne|Haute|
 
 Ressources pour les autres critères de comparaison :<br>
-[IaaS vs PaaS vs SaaS](https://www.leanix.net/fr/wiki/saas/iaas-vs-paas-vs-saas)<br>
-[IaaS vs PaaS vs SaaS](https://cloudmeb.com/resource/saas-vs-paas-vs-iaas-quelle-est-la-difference-et-comment-choisir/?lang=fr)
+[leanix](https://www.leanix.net/fr/wiki/saas/iaas-vs-paas-vs-saas)<br>
+[cloudmeb](https://cloudmeb.com/resource/saas-vs-paas-vs-iaas-quelle-est-la-difference-et-comment-choisir/?lang=fr)
 
 ## Choix technologique
 Nous avons choisi d'utiliser un service IaaS à savoir Digital Ocean.<br>
