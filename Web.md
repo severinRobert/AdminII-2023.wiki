@@ -24,30 +24,106 @@ Site de vente en ligne qui doit être uniquement accessible aux revendeurs poten
 
 Afin de mettre en place les sites web de cette entreprise, il faut un script HTML pour le site Statique et un site PHP pour le site Dynamique, et un .lab pour le ERP. Le site Dynamique et l'ERP doivent être liées à la base de donnée qui sera MySQL. Il seront hébergés sur un serveur web.   
 
+# Solution mise en place
+
+Mise en place de deux serveurs : le premier contient le service ERP et est placé dans la Zone Utilisateur. Il n'est accessible que depuis le réseau interne et le second contient le site statique et le site dynamique qui se situe dans la DMZ afin d'être accessible depuis l'extérieur du réseau. 
+La communication est assurée par une table de routage (potable). 
+
 # Solutions Possibles [(1)](https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html) [(2)](https://www.webdevelopersnotes.com/web-servers-list)
 
-* **NGINX** [(3)](https://www.opportunites-digitales.com/guide-complet-du-serveur-nginx/)
+## Quels sont les critères de choix pour un serveur web ? ([(1)](https://www.twaino.com/definition/s/serveur-web/) [(2)](https://www.zdnet.fr/actualites/comment-choisir-un-serveur-d-applications-web-2124999.htm) _Chat GPT ("Quels sont les différents critères pour choisir un serveur web ?") [(18)](http://thleclere.free.fr/cms/index.php/en/knowledge-base/systems/apache/73-apache-et-la-repartition-de-charge )_)
 
-C'est un serveur web open source populaire. Il est 2.5 fois plus rapide que Apache puisqu'il peut traiter 1000 connexions simultanément [(4)](https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/).  Connu pour ses grandes performances, stabilité et configuration simple, NGINX n'utilise presque pas de ressource puisqu'il sert les ressources statiques sans l'intervention de PHP. 
-Il peut gérer 20232 requête/s. [(5)](https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/)
-NGINX à une utilisation de la mémoire faible et une grande simultanéité car les requêtes sont traitées dans un seul Thread (Approche Asynchrone et Evénementielle)[(6)](https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/) 
-Il est utilisé par 34.4% des web sites.[(7)](https://w3techs.com/technologies/overview/web_server) Il ne fournit que des mécanismes de diffusion de contenu Web statique [(8)](https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/)
-NGINX ne traite pas les contenus dynamiques 
+- **Performance** : Pour un serveur web, la performance d'un serveur web est indispensable. 
 
-* **APACHE Web HTTP Server** [(9)](https://www.hostinger.fr/tutoriels/quest-ce-quapache-serveur-web-apache/#Les-avantages-et-inconvenients-dApache) [(5)](http://www.ordinateur.cc/r%C3%A9seaux/Autre-R%C3%A9seaux-informatiques/78896.html) 
+- **Système d'exploitation** : Il est important de choisir un serveur web qui est compatible avec le système d'exploitation de la société. 
+
+- **Sécurité** : Dans n'importe quel cas, le serveur doit supporter des solutions de sécurité tel que SSL/TLS, la gestion des certificats, ... . Pour s'assurer que la sécurité est à jour, il faut s'assurer que le serveur est régulièrement mis à jour afin de combler les possibles failles de sécurités.
+
+- **Facilité d'administration** : Afin de permettre une gestion facile par l'équipe de la société, le serveur web doit avoir une méthode d'administration simple et intuitive ainsi que des outils qui permettent facilement le dépannage.
+
+- **Evolutivité** : Le serveur web choisi doit pouvoir s'adapter à une potentielle évolution du site qui entrainera une augmentation du trafic ainsi qu'une augmentation du nombre de requêtes.  
+
+- **Coût** : Dans le cadre d'une société, il faut s'assurer que le coût ait un bon rapport qualité/prix.
+
+
+<u>Pour résumer, dans le cas de la société WoodyToys</u> :    
+* Le serveur Web doit supporter les technologies déjà mis en place dans la société (ici, html, php et mySQL).
+* Les sites ne génèrent pas beaucoup de trafic et n'a pas donc pas besoin d'être lourd. 
+* Les informations ne sont pas sensibles mais doit quand même disposer d'une sécurité de base forte. 
+* L'avenir peut amener la société à évoluer et donc le serveur Web doit être évolutif.
+* Il n'y a pas de contraintes de prix mais moins la solution est onéreuse mieux c'est. 
+* Il faut que le serveur web mette à disposition des solution de monitoring. 
+* Le système d'exploitation doit être compatible avec le plus grand nombre.
  
- 
-C'est un serveur web open source qui a été développé par Apache Software Foundation.
-Il peut gérer 10770 requête/s. [(10)](https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/)
 
-Il est utilisé par 32.2% des sites web [(11)](https://w3techs.com/technologies/cross/web_server/ranking)    [(12)](https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/)
+## Solutions software 
+
+### Apache http server project [(17)](https://blogs.manageengine.com/fr/2022/10/13/outils-de-surveillance-du-serveur-web-apache-quels-en-sontleursavantages.html#:~:text=L%27un%20de%20ses%20principaux,la%20maintenance%20et%20le%20support.)
+
+- **Performance** : La version 2.x comporte des optimisations permettant d'améliorer le débit du serveur et sa personnalisation. La plupart de ces améliorations sont activées par défaut.
+
+- **Système d'exploitation** [(18)](https://en.wikipedia.org/wiki/Apache_HTTP_Server) : Le serveur HTTP Apache tourne sous Microsoft Windows et type Unix
+
+- **Sécurité** [(14)](https://httpd.apache.org/docs/2.4/misc/security_tips.html) : Le serveur HTTP Apache a une bonne réputation en matière de sécurité mais on peut trouver certains problèmes c'est pour ça qu'il faut se tenir informé des mises à jour.
+
+- **Facilité d'administration** [(13)](https://httpd.apache.org/docs/2.4/fr/getting-started.html) : Apache HTTP Server met a disposition des journaux afin d'identifier les problèmes de sécurités. 
+
+- **Evolutivité** [(16)](https://www.twaino.com/definition/s/serveur-web/) : Apache HTTP Server peut utiliser des modules afin de repartir les charges sur un ensemble de serveur. 
+
+- **Coût** [(15)](https://httpd.apache.org) : Apache HTTP Server est un logiciel serveur web open-source et gratuit.
+
+### Nginx 
+
+- **Performance** [(8)](https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/#:~:text=Nginx%20est%20conçu%20pour%20offrir,traitées%20dans%20un%20seul%20thread.) : Nginx est réputé pour ses performances élevées grâce à son modèle asynchrone et événementiel.
+
+- **Système d'exploitation** [(7)](https://en.wikipedia.org/wiki/Nginx) :  Nginx est soutenu par BSD variants, HP-UX, IBM AIX, Linux, macOS, Solaris, Microsoft Windows 
+
+- **Sécurité** [(6)](https://geekflare.com/fr/nginx-webserver-security-hardening-guide/) : Nginx permet de prendre en charge des fonctionnalité de sécurité tel que la mise en place d'un certificat SSL/TLS et l'implémentation d'un Waf... . 
 
 
-## Comparatif [(13)](https://www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/) [(14)](https://www.freelancinggig.com/blog/2017/05/25/lighttpd-vs-nginx-need-know/) [(15)](https://stackshare.io/stackups/apache-httpd-vs-lighttpd) [(16)](https://detechter.com/the-battle-of-the-web-servers-apache-vs-nginx-vs-lighttpd-2/)
-| Solution| OS | Avantages | inconvénient | 
-|---|---|---|---|
-|APACHE Web Server|Tourne sur presque tous les OS|* Possède un interpréteur qui permet de traiter le language de programmation directement dans le server web    * Implémentation des modules pour la mise à disposition de contenues statiques | * Problème lors d'un trafic trop élevé <br> * ** Ne fonctionne pas bien avec les sites statiques**|
-|NGINX|Presque tous les OS mais l'installation sur Windows peut entrainer des limitations|* Le plus fiable en therme d'évolutivité et de vitesse <br> * Traite de nombreuses requêtes simultanément(architecture asynchrone et événementielle)<br> * Bonne gestion de l'évolution du trafic<br> |* Peu d’hébergeurs offrent la prise en charge de Nginx<br>* Communauté moins développée et donc faible documentation<br>* Une moins bonne option pour servir du contenu dynamique|
+- **Facilité d'administration** [(5)](https://fr.linux-console.net/?p=5828#gsc.tab=0) :  NGINX écrit ses événements dans deux types de journaux : le journal des erreurs et le journal des accès. Les journaux peuvent gagner du temps et des efforts dans le processus de débogage.
+
+- **Evolutivité** [(4)](https://upcloud.com/resources/tutorials/configure-load-balancing-nginx): Nginx gère l'équilibrage des charges est un excellent moyen de faire évoluer votre application et d'augmenter ses performances et sa redondance.
+
+- **Coût** [(3)](https://www.nginx.com) : Nginx possède une version open source gratuite, et une version Nginx Plus qui offre des fonctionnalités avancées. 
+
+
+### Lighttpd
+
+- **Performance** [(9)](https://fr.wikipedia.org/wiki/Lighttpd) : Sa rapidité vient du fait qu'il a une plus petite empreinte mémoire que d'autres serveurs HTTP ainsi qu'une gestion intelligente de la charge CPU. 
+
+- **Système d'exploitation** [(10)](https://fr.wikipedia.org/wiki/Lighttpd) :  Lighttdp tourne sous les types Unix.
+
+
+
+- **Sécurité**  [(11)](https://redmine.lighttpd.net/projects/lighttpd/wiki/Docs_SSL): Lighttpd est régulièrement mis à jour et les version mortes sont marquées comme EOL -> End-Of-Life. Mise en place de SSL/TLS et d'autres configurations de sécurisations... 
+
+
+- **Facilité d'administration** [(12)](https://ciksiti.com/fr/chapters/9865-parse-lighttpd-access-log) : Lighttpd permet de configurer le niveau de détails des informations dans les journaux. La méthode de journalisation configurable pour divers besoins et scénarios.
+
+
+- **Evolutivité** : 
+
+- **Coût** [(13)](https://boowiki.info/art/logiciel-multi-plateformes/lighttpd.html) : Lighttpd est logiciel libre et open Source (gratuit)
+
+## Conclusion 
+
+La documentation des trois solutions révèle que les 3 solutions apportent les mêmes avantages dans les grandes lignes quelles sont les ressources sauf que lighttpd ne tourne que sur des types Unix ce qui est restrictif. 
+
+
+
+## Tableau Comparatif [(13)](https://www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/) [(14)](https://www.freelancinggig.com/blog/2017/05/25/lighttpd-vs-nginx-need-know/) [(15)](https://stackshare.io/stackups/apache-httpd-vs-lighttpd) [(16)](https://detechter.com/the-battle-of-the-web-servers-apache-vs-nginx-vs-lighttpd-2/)
+
+-> Apache est compatible avec Linux, alors que Nginx n’atteint toujours pas une synchronisation idéale avec Windows. 
+-> Nginx utilise mieux le processeur et de la mémoire qu'Apache 
+
+-> Nginx est traite plus rapidement les requêtes que Apache.
+-> Nginx à un niveau de sécurité élevé par rapport à Apache, car Nginx ne permet pas de distribuer l’accès aux paramètres de niveau répertoire à un utilisateur individuel.
+
+
+
+
+
 ## Choix de la technologies
 ### Pourquoi Apache Web Server ?
 
@@ -131,6 +207,15 @@ https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/  [consulté 
 https://www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/  [Ismail, 2023,consulté 21.03]
 
 https://detechter.com/the-battle-of-the-web-servers-apache-vs-nginx-vs-lighttpd-2/  [Sagar Parajulie, consulté 21.03]
+
+
+<!DOCTYPE html>
+
+
+
+
+
+
 
 
 
