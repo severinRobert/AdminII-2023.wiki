@@ -37,7 +37,7 @@ La communication est assurée par une table de routage (iptables).
 ## Choix des différents serveurs [(1)](https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html) [(2)](https://www.webdevelopersnotes.com/web-servers-list)
 
 ### Critères de choix pour un serveur web  
-([(1)](https://www.twaino.com/definition/s/serveur-web/) [(2)](https://www.zdnet.fr/actualites/comment-choisir-un-serveur-d-applications-web-2124999.htm) _Chat GPT ("Quels sont les différents critères pour choisir un serveur web ?") [(18)](http://thleclere.free.fr/cms/index.php/en/knowledge-base/systems/apache/73-apache-et-la-repartition-de-charge )_)
+([(2)](https://www.twaino.com/definition/s/serveur-web/) [(3)](https://www.zdnet.fr/actualites/comment-choisir-un-serveur-d-applications-web-2124999.htm) _Chat GPT ("Quels sont les différents critères pour choisir un serveur web ?") [(18)](http://thleclere.free.fr/cms/index.php/en/knowledge-base/systems/apache/73-apache-et-la-repartition-de-charge )_)
 
 - **Performance** : Pour un site web, la performance d'un serveur web est indispensable. 
 
@@ -66,59 +66,59 @@ La communication est assurée par une table de routage (iptables).
 
 ### Choix des différentes solutions software
 
-#### 📍Apache http server project  [(17)](https://blogs.manageengine.com/fr/2022/10/13/outils-de-surveillance-du-serveur-web-apache-quels-en-sontleursavantages.html#:~:text=L%27un%20de%20ses%20principaux,la%20maintenance%20et%20le%20support.)
-> Représente 40.03% du marché en 2023 [(20)](https://fr.hostadvice.com/marketshare/server/)
+#### 📍Apache http server project  [(4)](https://blogs.manageengine.com/fr/2022/10/13/outils-de-surveillance-du-serveur-web-apache-quels-en-sontleursavantages.html#:~:text=L%27un%20de%20ses%20principaux,la%20maintenance%20et%20le%20support.)
+> Représente 40.03% du marché en 2023 [(5)](https://fr.hostadvice.com/marketshare/server/)
 
 - **Performance** : La version 2.x comporte des optimisations permettant d'améliorer le débit du serveur et sa personnalisation. La plupart de ces améliorations sont activées par défaut.
 
-- **Système d'exploitation** [(18)](https://en.wikipedia.org/wiki/Apache_HTTP_Server) : Le serveur HTTP Apache tourne sous Microsoft Windows et type Unix
+- **Système d'exploitation** [(6)](https://en.wikipedia.org/wiki/Apache_HTTP_Server) : Le serveur HTTP Apache tourne sous Microsoft Windows et type Unix
 
-- **Sécurité** [(14)](https://httpd.apache.org/docs/2.4/misc/security_tips.html) : Le serveur HTTP Apache a une bonne réputation en matière de sécurité mais on peut trouver certains problèmes c'est pour ça qu'il faut se tenir informé des mises à jour.
+- **Sécurité** [(7)](https://httpd.apache.org/docs/2.4/misc/security_tips.html) : Le serveur HTTP Apache a une bonne réputation en matière de sécurité mais on peut trouver certains problèmes c'est pour ça qu'il faut se tenir informé des mises à jour.
 
-- **Facilité d'administration** [(13)](https://httpd.apache.org/docs/2.4/fr/getting-started.html) : Apache HTTP Server met a disposition des journaux afin d'identifier les problèmes de sécurités. 
+- **Facilité d'administration** [(8)](https://httpd.apache.org/docs/2.4/fr/getting-started.html) : Apache HTTP Server met a disposition des journaux afin d'identifier les problèmes de sécurités. 
 
-- **Evolutivité** [(16)](https://www.twaino.com/definition/s/serveur-web/) : Apache HTTP Server peut utiliser des modules afin de repartir les charges sur un ensemble de serveur. 
+- **Evolutivité** [(9)](https://www.twaino.com/definition/s/serveur-web/) : Apache HTTP Server peut utiliser des modules afin de repartir les charges sur un ensemble de serveur. 
 
-- **Coût** [(15)](https://httpd.apache.org) : Apache HTTP Server est un logiciel serveur web open-source et gratuit.
+- **Coût** [(10)](https://httpd.apache.org) : Apache HTTP Server est un logiciel serveur web open-source et gratuit.
 
 #### 📍 Nginx 
-> Représente 28.35% du marché en 2023 [(20)](https://fr.hostadvice.com/marketshare/server/)
+> Représente 28.35% du marché en 2023 [(11)](https://fr.hostadvice.com/marketshare/server/)
 
-- **Performance** [(8)](https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/#:~:text=Nginx%20est%20conçu%20pour%20offrir,traitées%20dans%20un%20seul%20thread.) : Nginx est réputé pour ses performances élevées grâce à son modèle asynchrone et événementiel.
+- **Performance** [(12)](https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/#:~:text=Nginx%20est%20conçu%20pour%20offrir,traitées%20dans%20un%20seul%20thread.) : Nginx est réputé pour ses performances élevées grâce à son modèle asynchrone et événementiel.
 
-- **Système d'exploitation** [(7)](https://en.wikipedia.org/wiki/Nginx) :  Nginx est soutenu par BSD variants, HP-UX, IBM AIX, Linux, macOS, Solaris, Microsoft Windows 
+- **Système d'exploitation** [(13)](https://en.wikipedia.org/wiki/Nginx) :  Nginx est soutenu par BSD variants, HP-UX, IBM AIX, Linux, macOS, Solaris, Microsoft Windows 
 
-- **Sécurité** [(6)](https://geekflare.com/fr/nginx-webserver-security-hardening-guide/) : Nginx permet de prendre en charge des fonctionnalité de sécurité tel que la mise en place d'un certificat SSL/TLS et l'implémentation d'un Waf... . 
+- **Sécurité** [(14)](https://geekflare.com/fr/nginx-webserver-security-hardening-guide/) : Nginx permet de prendre en charge des fonctionnalité de sécurité tel que la mise en place d'un certificat SSL/TLS et l'implémentation d'un Waf... . 
 
 
-- **Facilité d'administration** [(5)](https://fr.linux-console.net/?p=5828#gsc.tab=0) :  NGINX écrit ses événements dans deux types de journaux : le journal des erreurs et le journal des accès. Les journaux peuvent gagner du temps et des efforts dans le processus de débogage.
+- **Facilité d'administration** [(15)](https://fr.linux-console.net/?p=5828#gsc.tab=0) :  NGINX écrit ses événements dans deux types de journaux : le journal des erreurs et le journal des accès. Les journaux peuvent gagner du temps et des efforts dans le processus de débogage.
 
-- **Evolutivité** [(4)](https://upcloud.com/resources/tutorials/configure-load-balancing-nginx): Nginx gère l'équilibrage des charges est un excellent moyen de faire évoluer votre application et d'augmenter ses performances et sa redondance.
+- **Evolutivité** [(16)](https://upcloud.com/resources/tutorials/configure-load-balancing-nginx): Nginx gère l'équilibrage des charges est un excellent moyen de faire évoluer votre application et d'augmenter ses performances et sa redondance.
 
-- **Coût** [(3)](https://www.nginx.com) : Nginx possède une version open source gratuite, et une version Nginx Plus qui offre des fonctionnalités avancées. 
+- **Coût** [(17)](https://www.nginx.com) : Nginx possède une version open source gratuite, et une version Nginx Plus qui offre des fonctionnalités avancées. 
 
 
 #### 📍 Lighttpd
-> Représente 0.11% du marché en 2023 [(20)](https://fr.hostadvice.com/marketshare/server/)
+> Représente 0.11% du marché en 2023 [(18)](https://fr.hostadvice.com/marketshare/server/)
 
-- **Performance** [(9)](https://fr.wikipedia.org/wiki/Lighttpd) : Sa rapidité vient du fait qu'il a une plus petite empreinte mémoire que d'autres serveurs HTTP ainsi qu'une gestion intelligente de la charge CPU. 
+- **Performance** [(19)](https://fr.wikipedia.org/wiki/Lighttpd) : Sa rapidité vient du fait qu'il a une plus petite empreinte mémoire que d'autres serveurs HTTP ainsi qu'une gestion intelligente de la charge CPU. 
 
-- **Système d'exploitation** [(10)](https://fr.wikipedia.org/wiki/Lighttpd) :  Lighttdp tourne sous les types Unix.
+- **Système d'exploitation** [(20)](https://fr.wikipedia.org/wiki/Lighttpd) :  Lighttdp tourne sous les types Unix.
 
-- **Sécurité**  [(11)](https://redmine.lighttpd.net/projects/lighttpd/wiki/Docs_SSL): Lighttpd est régulièrement mis à jour et les version mortes sont marquées comme EOL -> End-Of-Life. Mise en place de SSL/TLS et d'autres configurations de sécurisations... 
+- **Sécurité**  [(21)](https://redmine.lighttpd.net/projects/lighttpd/wiki/Docs_SSL): Lighttpd est régulièrement mis à jour et les version mortes sont marquées comme EOL -> End-Of-Life. Mise en place de SSL/TLS et d'autres configurations de sécurisations... 
 
-- **Facilité d'administration** [(12)](https://ciksiti.com/fr/chapters/9865-parse-lighttpd-access-log) : Lighttpd permet de configurer le niveau de détails des informations dans les journaux. La méthode de journalisation configurable pour divers besoins et scénarios.
+- **Facilité d'administration** [(22)](https://ciksiti.com/fr/chapters/9865-parse-lighttpd-access-log) : Lighttpd permet de configurer le niveau de détails des informations dans les journaux. La méthode de journalisation configurable pour divers besoins et scénarios.
 
 - **Evolutivité** : 
 
-- **Coût** [(13)](https://boowiki.info/art/logiciel-multi-plateformes/lighttpd.html) : Lighttpd est logiciel libre et open Source (gratuit)
+- **Coût** [(23)](https://boowiki.info/art/logiciel-multi-plateformes/lighttpd.html) : Lighttpd est logiciel libre et open Source (gratuit)
 
 >Conclusion :  
 La documentation des trois solutions révèle que les 3 solutions apportent des  avantages globalement similaire. Malheureusement lighttpd en plus de sa faible représentation sur le web ( -> faible documentation et faible communauté), ne tourne que sur des types Unix ce qui est restrictif. 
 
 
 
-## Comparatif [(19)](https://www.twaino.com/blog/creation-site-web/serveur-apache/)
+## Comparatif [(24)](https://www.twaino.com/blog/creation-site-web/serveur-apache/)
 
 -> Apache est compatible avec Windows et Linux, alors que Nginx n’atteint toujours pas une synchronisation idéale avec Windows.   
 -> Apache utilise des méthodes conventionnelles basées sur des fichiers pour gérer le contenu statique et le contenu dynamique alors que Nginx n’a pas la capacité de rendre le contenu dynamique de manière native. 
