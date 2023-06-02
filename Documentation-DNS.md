@@ -113,7 +113,7 @@ Dans l'arborescence de fichier il y a les fichiers de zone:
 * db.li-3.ephec-ti.be : pour les glue reccord
 
 Le fichier named.conf côté externe empêche la récursion.
-Les zones sont en 'master' donc le serveur possède une copie principale des données relatives à la zone et donc fournit des réponses pour cette zone.
+Les zones sont en 'master'  car c'est sur ce serveur que seront géré les requêtes.
 
 ```DNS Zone 
 options {
