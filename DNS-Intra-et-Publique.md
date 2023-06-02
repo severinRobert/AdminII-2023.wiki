@@ -109,9 +109,8 @@ zone "0.0.172.in-addr.arpa." {
         └── named.conf
 ```
 Dans l'arborescence de fichier il y a les fichiers de zone:
-* db.10.0.0 : pour le reverse DNS, notamment utile pour le service mail.
-* db.woodytoys.be : pour les services externes
-
+* db.164.92.132: pour les PTR
+* db.li-3.ephec-ti.be : pour les glue reccord
 
 Le fichier named.conf côté externe empêche la récursion.
 Les zones sont en 'master' donc le serveur possède une copie principale des données relatives à la zone et donc fournit des réponses pour cette zone.
