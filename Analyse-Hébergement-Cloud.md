@@ -1,6 +1,6 @@
 🖋 _**Réalisé par : Gaëtan Crabeels**_
 # Besoins techniques
-Le projet nécessite un hébergement de container Docker sur le cloud afin de pouvoir proposer ses différents services à distance.<br>
+Le projet nécessite un hébergement de container Docker sur le cloud afin de proposer ses différents services à distance.<br>
 De plus, cet hébergement cloud devra être flexible afin de migrer facilement en cas de changement de fournisseur.<br>
 <br>
 Nous devrons choisir en fonction des besoins du projet si un serveur pour l'entièreté des services suffira ou s'il faudra en attribuer un par service.
