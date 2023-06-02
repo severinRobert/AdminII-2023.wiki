@@ -9,8 +9,8 @@ Il est également nécessaire de se renseigner sur le prix que cela va coûter v
 Certains de nos services devront être accessibles depuis l'extérieur du réseau de l'entreprise, il faudra donc assurer la sécurité de notre client.
 
 # Besoins fonctionnelles
-Hébergement des services web, mail et DNS sur le cloud.
-Nos choisirons aussi un service proposant une bonne disponibilité car les services seront utilisés régulièrement.
+Hébergement des services web, mail et DNS sur le cloud.<br>
+Nos choisirons aussi un service proposant une bonne disponibilité car les services seront utilisés régulièrement.<br>
 Le service choisi devra être flexible pour pouvoir s'adapter à l'évolution de l'entreprise.
 
 
