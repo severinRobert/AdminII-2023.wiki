@@ -1,41 +1,67 @@
+
 # DNS
 ## Arborescence des fichiers
 
 ```
 .
+├── DMZ
+│   └── DNS
+│       ├── Dockerfile
+│       ├── db.164.92.131
+│       ├── db.l1-3.ephec-ti.be
+│       └── named.conf
 ├── docker-compose.yml
 └── trusted-zone
     └── DNS
-        ├── db.10.0.0
-        ├── db.woodytoys.be
-        ├── db.woodytoys.lab
-        └── named.conf
+        ├── Dockerfile
+        ├── db.10.0.0
+        ├── db.l1-3.ephec-ti.be
+        └── named.conf
 ```
-Dans l'arborescence de fichier il y a les fichiers de zone:
-* db.10.0.0 : pour le reverse DNS, notamment utile pour le service mail.
-* db.woodytoys.be : pour les services externes
-* db.woodytoys.lab : pour les services internes de l'entreprise
+Dans les répertoires `DNS`, se trouvent les fichiers relatifs aux serveurs DNS (le SOA externe se trouve dans le dossier `DMZ` et l'interne dans le `trusted-zone`) : 
 
-Et le fichier de configuration `named.conf` pour la configuration du service. 
+Le fichier `named.conf` :
+- Le fichier de configuration de Bind. La principal différence entre l'interne et l'externe est que l'interne accepte les requêtes récursive car il fait le rôle de resolver pour les utilisateurs de l'entreprise.
 
-Le docker-compose crée le conteneur à partir de l'image `ubuntu/bind9`, expose le port 53 en tcp/udp et crée des volumes pour donner les fichiers de configuration et de zones. Enfin la commande qui lance le service dns est `named -g`.
+Le fichier `Dockerfile` : 
+- Utilisé principalement pour gagner du temps lors du reboot des conteneurs. C'est là qu'on crée les clés pour le dnssec.
+
+Le fichier `db.l1-3.ephec-ti.be` : 
+- Le fichier de zone indiquant les addresses des noms de domaines publiques. Pour le soa interne une ligne est ajouter pour le site intranet et bien sûr les addresses resseignée son les addresses locales des serveur.
+
+Le fichier des PTR (`db.164.92.131` et `db.10.0.0`) : 
+- Ces fichiers permettent de répondre requête reverse DNS.
+
+
+Le docker-compose crée les conteneurs à partir de l'image `ubuntu/bind9`, expose le port 53 en tcp/udp (au niveau du VPS pour l'externe et au niveau du réseau docker pour l'interne) et crée des volumes pour donner les fichiers de configuration et de zones. Enfin la commande qui lance le service dns est `named -g`.
 
 ```yml
-soa-interne:
-    image: ubuntu/bind9
+  soa-externe:
+    build: ./DMZ/DNS
+    ports:
+      - 53:53/udp
+      - 53:53/tcp
+    volumes:
+      - ./DMZ/DNS/named.conf:/etc/bind/named.conf
+      - ./DMZ/DNS/db.164.92.131:/etc/bind/db.164.92.131
+    command: named -g
+    container_name: soa-externe
+    networks:
+      DMZ_NET:
+        ipv4_address: 172.16.0.2
+  soa-interne:
+    build: trusted-zone/DNS
     expose:
       - 53/udp
       - 53/tcp
     volumes:
       - ./trusted-zone/DNS/named.conf:/etc/bind/named.conf
-      - ./trusted-zone/DNS/db.woodytoys.be:/etc/bind/db.woodytoys.be
-      - ./trusted-zone/DNS/db.woodytoys.lab:/etc/bind/db.woodytoys.lab
       - ./trusted-zone/DNS/db.10.0.0:/etc/bind/db.10.0.0
     command: named -g
     container_name: soa-interne
     networks:
-      dmz_net:
-        ipv4_address: 10.0.0.4
+      SECURED_NET:
+        ipv4_address: 10.0.0.2
 ```
 
 ## Modification du service
@@ -97,6 +123,7 @@ zone "0.0.172.in-addr.arpa." {
       - ./trusted-zone/DNS/db.172.0.0:/etc/bind/db.172.0.0
 ```
 
+
 ### Supprimer un sous-domaine
 Supprimez simplement le Resource Record.
 
@@ -114,9 +141,5 @@ Voici les outils utiles pour régler les erreurs du dns :
 * `dig [nome de domaine]` : Permet de vérifier si le serveur dns est accéssible et si il renvoi les bonnes adresses IP. On peut aussi utiliser `dig @[IP] [nom de domaine]` pour cibler le soa directement si le nom de domaine parent n'a pas encore été configurer. (La si la commande n'existe pas, elle peut être installer via le packet dnsutils)
 * `docker ps -a` : Permet de voir les états de tous les conteneurs avec le service en train de tourner, les ports exposés et les ports ouverts à l'extérieur. Vérifier bien que l'état du conteneur `soa-interne` soit "UP" et que le port 53 soit exposé en tcp et udp.
 * `docker exec soa-interne ls /etc/bind` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
-
-
-
-
 
 
