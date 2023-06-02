@@ -37,7 +37,7 @@ La communication est assurée par une table de routage (iptables).
 ## Choix des différents serveurs [(1)](https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html) [(2)](https://www.webdevelopersnotes.com/web-servers-list)
 
 ### Critères de choix pour un serveur web  
-([(2)](https://www.twaino.com/definition/s/serveur-web/) [(3)](https://www.zdnet.fr/actualites/comment-choisir-un-serveur-d-applications-web-2124999.htm) _Chat GPT ("Quels sont les différents critères pour choisir un serveur web ?") [(18)](http://thleclere.free.fr/cms/index.php/en/knowledge-base/systems/apache/73-apache-et-la-repartition-de-charge )_)
+([(3)](https://www.twaino.com/definition/s/serveur-web/) [(25)](https://www.zdnet.fr/actualites/comment-choisir-un-serveur-d-applications-web-2124999.htm) _Chat GPT ("Quels sont les différents critères pour choisir un serveur web ?") [(26)](http://thleclere.free.fr/cms/index.php/en/knowledge-base/systems/apache/73-apache-et-la-repartition-de-charge )_)
 
 - **Performance** : Pour un site web, la performance d'un serveur web est indispensable. 
 
@@ -66,8 +66,8 @@ La communication est assurée par une table de routage (iptables).
 
 ### Choix des différentes solutions software
 
-#### 📍Apache http server project  [(4)](https://blogs.manageengine.com/fr/2022/10/13/outils-de-surveillance-du-serveur-web-apache-quels-en-sontleursavantages.html#:~:text=L%27un%20de%20ses%20principaux,la%20maintenance%20et%20le%20support.)
-> Représente 40.03% du marché en 2023 [(5)](https://fr.hostadvice.com/marketshare/server/)
+#### 📍Apache http server project
+> Représente 40.03% du marché en 2023 [(18)](https://fr.hostadvice.com/marketshare/server/)
 
 - **Performance** : La version 2.x comporte des optimisations permettant d'améliorer le débit du serveur et sa personnalisation. La plupart de ces améliorations sont activées par défaut.
 
@@ -77,12 +77,12 @@ La communication est assurée par une table de routage (iptables).
 
 - **Facilité d'administration** [(8)](https://httpd.apache.org/docs/2.4/fr/getting-started.html) : Apache HTTP Server met a disposition des journaux afin d'identifier les problèmes de sécurités. 
 
-- **Evolutivité** [(9)](https://www.twaino.com/definition/s/serveur-web/) : Apache HTTP Server peut utiliser des modules afin de repartir les charges sur un ensemble de serveur. 
+- **Evolutivité** [(3)](https://www.twaino.com/definition/s/serveur-web/) : Apache HTTP Server peut utiliser des modules afin de repartir les charges sur un ensemble de serveur. 
 
 - **Coût** [(10)](https://httpd.apache.org) : Apache HTTP Server est un logiciel serveur web open-source et gratuit.
 
 #### 📍 Nginx 
-> Représente 28.35% du marché en 2023 [(11)](https://fr.hostadvice.com/marketshare/server/)
+> Représente 28.35% du marché en 2023 [(18)](https://fr.hostadvice.com/marketshare/server/)
 
 - **Performance** [(12)](https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/#:~:text=Nginx%20est%20conçu%20pour%20offrir,traitées%20dans%20un%20seul%20thread.) : Nginx est réputé pour ses performances élevées grâce à son modèle asynchrone et événementiel.
 
@@ -103,7 +103,7 @@ La communication est assurée par une table de routage (iptables).
 
 - **Performance** [(19)](https://fr.wikipedia.org/wiki/Lighttpd) : Sa rapidité vient du fait qu'il a une plus petite empreinte mémoire que d'autres serveurs HTTP ainsi qu'une gestion intelligente de la charge CPU. 
 
-- **Système d'exploitation** [(20)](https://fr.wikipedia.org/wiki/Lighttpd) :  Lighttdp tourne sous les types Unix.
+- **Système d'exploitation** [(19)](https://fr.wikipedia.org/wiki/Lighttpd) :  Lighttpd tourne sous les types Unix.
 
 - **Sécurité**  [(21)](https://redmine.lighttpd.net/projects/lighttpd/wiki/Docs_SSL): Lighttpd est régulièrement mis à jour et les version mortes sont marquées comme EOL -> End-Of-Life. Mise en place de SSL/TLS et d'autres configurations de sécurisations... 
 
@@ -186,36 +186,47 @@ Les deux sites doivent se trouver dans la DMZ pour pouvoir être accessible depu
 
 # Bibliographie
 
-https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html [La rédaction de ZDNet.fr, consulté 21.03] 
+[1] La rédaction de ZDNet.fr ["5 serveurs web open source"] (https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html ) 17 mars 2022 (consulté le 1 juin 2023)
 
-https://www.webdevelopersnotes.com/web-servers-list [consulté 21.03]  
+[2] auteur non précisé [" Web Servers List "](https://www.webdevelopersnotes.com/web-servers-list) sans date ( consulté le 1 juin 2023)
 
-https://www.opportunites-digitales.com/guide-complet-du-serveur-nginx/ [Damien Tremblay
-, 2022, consulté 21.03] 
+[3] Alexandre Marotel ["DÉFINITION SERVEUR WEB"] (https://www.twaino.com/definition/s/serveur-web/) sans date ( consulté le 1 juin 2023) 
 
-https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/ [Jacques Tremblay, 2020, consulté 21.03]  
- 
-https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/  [consulté 21.03]
+[4] Susan Sales Harkins et Martin W.P. Reid ["Comment choisir un serveur d'applications web"](https://www.zdnet.fr/actualites/comment-choisir-un-serveur-d-applications-web-2124999.htm)24 Mai 2002 ( consulté le 1 juin 2023)
 
-https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/  [consulté 21.03]
+[6] auteur non précisé ["Apache_HTTP_Server"](https://en.wikipedia.org/wiki/Apache_HTTP_Server) sans date ( consulté le 1 juin 2023)
 
-https://w3techs.com/technologies/overview/web_server  [consulté 21.03]
+[7] auteur non précisé ["Conseils sur la sécurité"](https://httpd.apache.org/docs/2.4/misc/security_tips.html) sans date ( consulté le 1 juin 2023)
 
-https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/  [consulté 21.03]
+[8] auteur non précisé ["Pour démarrer"](https://httpd.apache.org/docs/2.4/fr/getting-started.html)sans date ( consulté le 1 juin 2023)
 
-https://www.hostinger.fr/tutoriels/quest-ce-quapache-serveur-web-apache/#Les-avantages-et-inconvenients-dApache  [consulté 21.03]
+[10] auteur non précisé ["The Number One HTTP Server On The Internet"](https://httpd.apache.org/)sans date ( consulté le 1 juin 2023) 
 
-http://www.ordinateur.cc/r%C3%A9seaux/Autre-R%C3%A9seaux-informatiques/78896.html  [consulté 21.03]
+[12] auteur non précisé ["Qu’est-ce que Nginx ? Qu’est-ce que c’est et comment ça marche"](https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/#:~:text=Nginx%20est%20conçu%20pour%20offrir,traitées%20dans%20un%20seul%20thread) 11 février 2022 ( consulté le 1 juin 2023)
 
-https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/  [consulté 21.03]
+[13] auteur non précisé ["Nginx"](https://en.wikipedia.org/wiki/Nginx)sans date ( consulté le 1 juin 2023)
 
-https://w3techs.com/technologies/cross/web_server/ranking  [consulté 21.03]
+[14] Chandan Kumahttps ["Guide de sécurité et de renforcement du serveur Web Nginx"](https://geekflare.com/fr/nginx-webserver-security-hardening-guide/) 6 septembre 2022 ( consulté le 1 juin 2023)
 
-https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/  [consulté 21.03]
+[15] auteur non précisé ["Journaux d'accès et journaux d'erreurs NGINX"](https://fr.linux-console.net/?p=5828#gsc.tab=0)sans date ( consulté le 1 juin 2023)
 
-https://www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/  [Ismail, 2023,consulté 21.03]
+[16] Janne Ruostemaa ["How to configure load balancing using Nginx"](https://upcloud.com/resources/tutorials/configure-load-balancing-nginx) 24 mai 2023 ( consulté le 1 juin 2023)
 
-https://detechter.com/the-battle-of-the-web-servers-apache-vs-nginx-vs-lighttpd-2/  [Sagar Parajulie, consulté 21.03]
+[17] auteur non précisé ["Improve the Performance, Reliability, and Security of Your Applications"](https://www.nginx.com/) sans date ( consulté le 1 juin 2023)
+
+[18] auteur non précisé ["Parts de marché des serveurs web dans le monde en 2023"](https://fr.hostadvice.com/marketshare/server/) 2023 ( consulté le 1 juin 2023)
+
+[19] auteur non précisé ["lighttpd"](https://fr.wikipedia.org/wiki/Lighttpd) sans date ( consulté le 1 juin 2023)
+
+[21] auteur non précisé ["Secure HTTP"](https://redmine.lighttpd.net/projects/lighttpd/wiki/Docs_SSL) janvier 2023 ( consulté le 1 juin 2023)
+
+[22] auteur non précisé ["Analyser Lighttpd acess.log"](https://ciksiti.com/fr/chapters/9865-parse-lighttpd-access-log) 13 décembre 2021 ( consulté le 1 juin 2023)
+
+[23] auteur non précisé ["LIGHTTPD"](https://boowiki.info/art/logiciel-multi-plateformes/lighttpd.html) sans date ( consulté le 1 juin 2023)
+
+[24] Alexandre MAROTEL ["SERVEUR APACHE : GUIDE COMPLET POUR DÉBUTANT"](https://www.twaino.com/blog/creation-site-web/serveur-apache/) sans date ( consulté le 1 juin 2023)
+
+
 
 # Utilisation de chatGPT 
 
