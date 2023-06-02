@@ -44,15 +44,12 @@ En résumé, PaaS est axé sur le développement et le déploiement d'applicatio
 
 ## Comparatif
 
-|Solution|Prix|Personnalisation|Flexibilité|Sécurité|Disponibilité|
+|Solution|Prix|Personnalisation[4][5]|Flexibilité[4][5]|Sécurité[4][5]|Disponibilité[4][5]|
 |---|---|---|---|---|---| 
 | IaaS (ex:Digital Ocean) |120€/an [1]|Haute|Haute|Haute (VPS)|Suffisante|
 | PaaS (ex:Microsoft Azure App Service)|50,81€/mois avec 12 mois gratuits [2]|Moyenne|Haute|Haute|Haute|
 | SaaS (ex:Google Workspace)|69€/an [3]|Basse|Faible|Moyenne|Haute|
 
-Ressources pour les autres critères de comparaison :<br>
-[leanix](https://www.leanix.net/fr/wiki/saas/iaas-vs-paas-vs-saas)<br>
-[cloudmeb](https://cloudmeb.com/resource/saas-vs-paas-vs-iaas-quelle-est-la-difference-et-comment-choisir/?lang=fr)
 
 ## Choix technologique
 Nous avons choisi d'utiliser un service IaaS à savoir Digital Ocean.<br>
@@ -68,4 +65,5 @@ Nous pourrons, en cas de problème, également bénéficier du support d'une com
 * [1] Frédéric C., (https://www.creatorpjs.com/fr/digital-ocean.html), 15 février 2022, consulté le 29 Mai 2023
 * [2] Microsoft, (https://azure.microsoft.com/fr-fr/pricing/calculator/), consulté le 29 Mai 2023
 * [3] Google Support, (https://support.google.com/a/answer/1247364), consulté le 29 Mai 2023
-
+* [4] Leanix, (https://www.leanix.net/fr/wiki/saas/iaas-vs-paas-vs-saas), 2023, consulté le 29 Mai 2023
+* [5] Cloudmeb, (https://cloudmeb.com/resource/saas-vs-paas-vs-iaas-quelle-est-la-difference-et-comment-choisir/?lang=fr), 2022, consulté le 29 Mai 2023
