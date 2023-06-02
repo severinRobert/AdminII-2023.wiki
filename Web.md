@@ -31,7 +31,7 @@ Afin de mettre en place les sites web de cette entreprise, il faut un script HTM
 
 ### Choix architectural 
 
-Mise en place de deux serveurs : le premier contient le service ERP et est placé dans la Zone Utilisateur. Il n'est accessible que depuis le réseau interne et le second contient le site statique et le site dynamique qui se situe dans la DMZ afin d'être accessible depuis l'extérieur du réseau. 
+Mise en place de deux serveurs : le premier contient le service ERP et est placé dans la Zone Utilisateur. Il n'est accessible que depuis le réseau interne et le second contient le site statique et le site dynamique qui se situe dans la DMZ afin d'être accessible depuis l'extérieur du réseau. Pour ce faire, nous allons utiliser du virtual hosting qui va permettre l'hébergement de plusieurs noms de domaine sur un seul serveur.
 La communication est assurée par une table de routage (iptables). 
 
 ## Choix des différents serveurs [(1)](https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.html) [(2)](https://www.webdevelopersnotes.com/web-servers-list)
