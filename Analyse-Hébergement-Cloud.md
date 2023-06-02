@@ -44,7 +44,7 @@ En résumé, PaaS est axé sur le développement et le déploiement d'applicatio
 
 ## Comparatif
 
-|Solution|Prix|Personnalisation[4][5]|Flexibilité[4][5]|Sécurité[4][5]|Disponibilité[4][5]|
+|Solution|Prix|Personnalisation<br>[4][5]|Flexibilité<br>[4][5]|Sécurité<br>[4][5]|Disponibilité<br>[4][5]|
 |---|---|---|---|---|---| 
 | IaaS (ex:Digital Ocean) |120€/an [1]|Haute|Haute|Haute (VPS)|Suffisante|
 | PaaS (ex:Microsoft Azure App Service)|50,81€/mois avec 12 mois gratuits [2]|Moyenne|Haute|Haute|Haute|
