@@ -47,23 +47,24 @@ En résumé, PaaS est axé sur le développement et le déploiement d'applicatio
 |---|---|---|---|---|---| 
 | IaaS (ex:Digital Ocean) |120€/an [1]|Haute|Haute|Haute (VPS)|Suffisante|
 | PaaS (ex:Microsoft Azure App Service)|50,81€/mois avec 12 mois gratuits [2]|Moyenne|Haute|Haute|Haute|
-| SaaS (ex:Google Workspace)||||||
+| SaaS (ex:Google Workspace)|69€/an|Basse|Faible|Moyenne|Haute|
 
 Ressources pour la comparaison :
-[Comparaison IaaS, Paas, SaaS](https://www.leanix.net/fr/wiki/saas/iaas-vs-paas-vs-saas)
+[Lien 1](https://www.leanix.net/fr/wiki/saas/iaas-vs-paas-vs-saas)
+[Lien 2](https://cloudmeb.com/resource/saas-vs-paas-vs-iaas-quelle-est-la-difference-et-comment-choisir/?lang=fr)
 
 ## Choix technologique
-Nous avons choisi d'utiliser un service serverless, Azure Container Instances.<br>
-Ce choix se justifie grâce à l'isolation des containers rajoutant une couche de sécurité, sa compatibilité avec de nombreuses applications et frameworks(Docker, Kubernetes)<br>
-De plus, les technologies serverless promettent une flexibilité importante de leurs services, une grande facilité de déploiement(Une seule commande suffit à déployer un container).
-Pour l'aspect durable, les services serverless permettent un coût adapté à la consommation, utile pour le côté durable et financier, mais également une évolutivité en fonction de la croissance de l'entreprise.
+Nous avons choisi d'utiliser un service IaaS à savoir Digital Ocean.<br>
 
-Notre service a également soutenu la cause écologique car Microsoft a annoncé qu'ils atteindraient un bilan carbone nul d'ici 2030 et ont lancé un programme pour aider les clients à réduire leur propre empreinte carbone. Ils ont également lancé un programme d'achat d'énergie renouvelable pour alimenter leurs centres de données.
+Ce choix se justifie par le fait que Digital Ocean possède une documentation fournie et variée.
+Nous utiliserons le VPS afin d'avoir une connexion sécurisé pour l'entreprise.
+De plus sa politique de tarification est transparente: nous ne paions que pour ce que nous consommons.
+Nous avons également besoin de son évolutivité et de sa diversité, à travers les différentes configurations possibles nous pourrons choisir celle qui convient le mieux à notre entreprise, afin de posséder une personnalisation et administration de notre réseau optimal.
+Nous pourrons, en cas de problème, également bénéficier du support d'une communauté active.
 
 
 # Sources
 * [1] Frédéric C., https://www.creatorpjs.com/fr/digital-ocean.html, 15 février 2022, consulté le 29 Mai 2023
-* [2] Microsoft https://azure.microsoft.com/fr-fr/pricing/calculator/, consulté le 29 Mai 2023
-* [3] Adam Bertram, https://www.techtarget.com/searchcloudcomputing/answer/Choose-the-right-Google-Cloud-serverless-service, 22 Mars 2021, consulté le 15 Mars 2023
-* [4] Ana Novokmet, https://fr.libelle.com/blog/serverless-computing-aws-lambda/, 25 Novembre 2021, consulté le 15 Mars 2023
+* [2] Microsoft, https://azure.microsoft.com/fr-fr/pricing/calculator/, consulté le 29 Mai 2023
+* [3] Google Support, https://support.google.com/a/answer/1247364?hl=fr&ref_topic=6142420&sjid=14457424913224720306-EU, consulté le 29 Mai 2023
 
