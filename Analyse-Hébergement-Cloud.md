@@ -10,7 +10,9 @@ Certains de nos services devront être accessibles depuis l'extérieur du résea
 
 # Besoins fonctionnelles
 Hébergement des services web, mail et DNS sur le cloud.<br>
+
 Nos choisirons aussi un service proposant une bonne disponibilité car les services seront utilisés régulièrement.<br>
+
 Le service choisi devra être flexible pour pouvoir s'adapter à l'évolution de l'entreprise.
 
 
