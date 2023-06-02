@@ -47,7 +47,7 @@ En résumé, PaaS est axé sur le développement et le déploiement d'applicatio
 |---|---|---|---|---|---| 
 | IaaS (ex:Digital Ocean) |120€/an [1]|Haute|Haute|Haute (VPS)|Suffisante|
 | PaaS (ex:Microsoft Azure App Service)|50,81€/mois avec 12 mois gratuits [2]|Moyenne|Haute|Haute|Haute|
-| SaaS (ex:Google Workspace)|69€/an|Basse|Faible|Moyenne|Haute|
+| SaaS (ex:Google Workspace)|69€/an [3]|Basse|Faible|Moyenne|Haute|
 
 Ressources pour la comparaison :
 [Lien 1](https://www.leanix.net/fr/wiki/saas/iaas-vs-paas-vs-saas)
