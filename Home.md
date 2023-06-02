@@ -11,12 +11,12 @@ Vous trouverez différentes rubriques à travers celui-ci:
 
 Point à valider pour l'examen : 
 
-[ ] Analyse cloud 
-[ ] Analyse web 
-[ ] Analyse mail 
+[ ] Analyse cloud   
+[ ] Analyse web   
+[ ] Analyse mail   
 
-[ ] Configuration mail public 
-[ ] Documentation mail public 
-[ ] Sécurisation mail public 
+[ ] Configuration mail public   
+[ ] Documentation mail public   
+[ ] Sécurisation mail public   
 
-[ ] Sécurisation Container Docker
+[ ] Sécurisation Container Docker  
