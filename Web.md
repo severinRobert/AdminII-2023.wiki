@@ -109,7 +109,7 @@ La communication est assurée par une table de routage (iptables).
 
 - **Facilité d'administration** [(22)](https://ciksiti.com/fr/chapters/9865-parse-lighttpd-access-log) : Lighttpd permet de configurer le niveau de détails des informations dans les journaux. La méthode de journalisation configurable pour divers besoins et scénarios.
 
-- **Evolutivité** : 
+- **Evolutivité** : Lighttpd peut être configuré pour gérer une charge élevée de manière efficace. 
 
 - **Coût** [(23)](https://boowiki.info/art/logiciel-multi-plateformes/lighttpd.html) : Lighttpd est logiciel libre et open Source (gratuit)
 
