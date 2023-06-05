@@ -17,7 +17,41 @@ Pour baisser le cout de la maintenance Woodytoys à besoin que le service tourne
 
 Woodytoys a besoin d'un serveur mail classique, donc solution personnalisable n'est pas requise. Les fonctionnalités requises sont  un MTA (Mail Transport Agent) et MDA (Mail Delivery Agent) qui comprennent la gestion d'utilisateurs et le stockage des mails. Woodytoys a besoin que ses employés puissent envoyer des mail entre eux, vers l'extérieur et pouvoir recevoir des mails de l'extérieur.
 
-# Solutions possibles
+# Critères de choix intéressant dans le cas de Woody Toys. 
+
+1. Fonctionnalités   
+S'assurer que le serveur mail peut être adapté aux besoins de l'entreprise.
+  
+> Dans notre cas :  
+> - Envoie et reception de mails
+> - Gestion de boites aux lettres selon les utilisateurs 
+> - Authentification par mot de passe
+
+-> Gestion des boites mail utilisateurs = serveur IMAP/POP3 
+
+2. Sécurité   
+S'assurer que le serveur mail peut être configuré avec la sécurité classique ( SSL/TLS, attaque brute force, filtre anti-spam...) 
+  
+> Dans notre cas : 
+> - Cryptage des communication via TLS 
+> - Mise en place d'un filtre Anti-Spam 
+> - Signature des email sortants via DKIM
+> - Protection des utilisateurs contre l'usurpation d'identité via DMARC
+
+3. Protocol   
+S'assurer que le serveur mail supporte les protocoles de gestions de mail basique tel que POP3, IMAP, SMTP. 
+
+4. Facilité d'administration  
+S'assurer que le serveur mail est facile à administrer par l'équipe Admin de la société. 
+
+5. Accès multi-os   
+S'assurer que le serveur mail va tourner sur tout type d'os. 
+
+6. IPV6   
+S'assurer que le serveur mail peut être configuré pour accepter les connexions IPV6. 
+
+# Analyse des solutions possibles
+
 ## SMTP
  * **Postfix :** Créé par Wietse Venema comme alternative à Sendmail[1], est e180 minutesncore activement supporté par son créateur[2]. Postfix est un serveur mail SMTP (MTA)  Postfix a une documentation détaillé avec différents exemples de configuration en fonction des besoins[3]. Postfix est reconnu pour sa bonne sécurité étant donné son créateur et mainteneur[4]. Postfix est largement utilisé, avec une grande communauté.[11]
 
@@ -28,16 +62,23 @@ Woodytoys a besoin d'un serveur mail classique, donc solution personnalisable n'
 ## POP3 et IMAP
 * **Dovecot :** Dovecot est un serveur IMAP et POP3 pour les systèmes d'exploitation Unix et dérivés, conçu avec comme premier but la sécurité. Son service IMAP est le plus utilisé dans le monde. Il est simple d'utilisation et rapide à configurer. [9] [10]
 
-## Comparatif
-Les avantages et inconvénients sont basés sur les descriptions des services précédentes.
+* **Cyrus :** 
 
-| Solution | Gratuit | OS | Protocole | Avantages | inconvénients | 
-|---|---|---|---|---|---|
-| Postfix| Oui | Linux <br> MacOS | SMTP |  Serveur de messagerie orienté sécurité <br> Bonne documentation <br> Configuration simple | Personnalisation difficile |
-| Sendmail | Oui | Linux | SMTP | Configuration simple <br> Flexible | Faiblement sécurisé |
-| Exim | Oui | Linux <br> MacOS <br> Windows | SMTP <br> | Hautement configurable <br> Performant| Communauté plus limité |
-| Dovecot| Oui | Linux <br> MacOS | IMAP <br> POP3| Utilisé en complément de Postfix <br> Axé sur la sécurité| Ne supporte pas le SMTP |
+## Comparatif selon les critères 
+https://www.logiciel-libre.org/s/postfix/
+https://www.postfix.org/ADDRESS_REWRITING_README.html
+https://www.postfix.org/ADDRESS_REWRITING_README.htmlhttps://www.postfix.org/ADDRESS_REWRITING_README.html
+https://www.sendmail.org/~ca/email/doc8.12/cf/m4/index.html
+https://linuxhint.com/read-sendmail-logs-tutorial/
 
+| | Fonctionnalités | Sécurité  | Protocoles | Facilité d'administration | Accès multi-os | IPV6 |
+|---|---|---|---|---|---|---|
+| Postfix|- Permet la redirection des email et les alias vers une personne ou un groupe de personne  <br>  - Serveur de transfert de messagerie pouvant recevoir et envoyer des mails  | -  liste publique anti-spam directement paramettrable <br> - supporte TLS encryption <br> - supporte l'authentification via auth <br> - politiques de sécurité (SPF, DKIM)| Protocol SMTP qui ne supporte pas lui même les protocoles mais fonctionne avec des serveurs POP3/IMAP **(Cyrus & Dovecot)** | - Postfix possède ses propres systèmes de log (maillog, syslog, error..) <br> - La documentation de postfix contient une rubrique uniquement dédié au débogage  | Linux <br> MacOS <br> Windows| Oui|
+| Sendmail | Oui |-  liste publique anti-spam directement paramettrable <br> - supporte TLS encryption <br> - supporte l'authentification via auth <br> - politiques de sécurité (SPF, DKIM) |Protocol SMTP qui ne supporte pas lui même les protocoles mais fonctionne avec des serveurs POP3/IMAP mais la documentation ne donne aucune information |- La documentation est peu fourni <br> Les système de log sont difficilement lisibles| Il est optimisé pour les distributions Linux  | Oui |
+
+-> Conclusion : Dans le cas des deux serveurs mail, globalement, les caractéristiques sont les mêmes à part pour les OS sur lequel tournent les deux solutions et la documentation est peu fournit ainsi que la communauté ce qui pourrait être un problème pour l'administration futur du serveur. 
+
+Cependant, Postfix ne s'occupe que de la partie SMTP, il faut donc un autre serveur qui supporte POP3 et IMAP.  Nous avons choisi Dovecot pour sa facilité d'installation, en plus, il  offre plus de fonctionnalités et a une doc plus fournie.
 ## Choix technologique
 Nous avons choisit d'utiliser Postfix pour le MTA du service mail. Grâce à sa grande communauté active sur internet, Postfix offre une large documentation, ce qui nous aidera lors de l'implémentation et permet une maintenabilité de la configuration plus facile et donc un moindre coût pour Woodytoys.<br>
 Postfix ne s'occupant que du protocole SMTP, il nous faut également un service pour s'occuper des protocoles IMAP et POP.<br>
@@ -69,4 +110,5 @@ Le serveur mail se trouvera dans la zone DMZ car il doit être accessible de l'e
 * [11] Github, https://github.com/search?q=postfix&type=repositories, consulté le 2 juin 2023
 * [12] Github, https://github.com/search?q=sendmail&type=repositories, consulté le 2 juin 2023
 * [13] Github, https://github.com/search?q=exim&type=repositories, consulté le 2 juin 2023
-
+* [14] , https://computer.howstuffworks.com/how-to-choose-the-right-e-mail-server.htm , consulté le 5 juin 2023
+* [15] How to choose the right mail serveur for you...  https://www.mailenable.com/MailEnable_Evaluation_Guide.pdf
