@@ -26,7 +26,7 @@ _Prévu_ :
 📍 Samedi 4 mars (09:00)  
 
 _Prévu_ : 
-  * [ ] Mise en place des Vlan pour le réseau  
+  * [x] Mise en place des Vlan pour le réseau  
 
 _A faire_ : 
-  * [ ] Revoir Analyse 
+  * [x] Revoir Analyse 
